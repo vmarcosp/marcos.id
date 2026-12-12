@@ -1,4 +1,5 @@
 ---
+import WritingLeaves from './WritingLeaves.astro'
 import type { CatalogKind } from '../../lib/catalog'
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
 const { kind, count = 1 } = Astro.props
 const indices = (length: number) => Array.from({ length }, (_, index) => index)
 ---
-<svg class:list={['catalog-art', kind]} viewBox="0 0 300 200" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+{kind === 'writing' ? <WritingLeaves /> : <svg class:list={['catalog-art', kind]} viewBox="0 0 300 200" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
   {kind === 'projects' && indices(count).reverse().map(index => {
     const y = 22 + index * 11
     return (
@@ -46,34 +47,16 @@ const indices = (length: number) => Array.from({ length }, (_, index) => index)
       </g>
     </g>
   ))}
-  {kind === 'writing' && (
-    <g class="book">
-      {indices(19).map(index => {
-        const t = index / 18
-        return <path d={`M146 147 Q${109 + 17*t} ${106 - 65*t} ${39 + 34*t} ${113 - 73*t} l19 -12 Q${128 + 20*t} ${84 - 65*t} 165 135`}
-          stroke-width={index % 6 === 0 ? 1.1 : .55} />
-      })}
-      <g class="leaves">
-        {indices(19).map(index => {
-          const t = index / 18
-          return <path d={`M146 147 Q${176 - 4*t} ${91 - 49*t} ${242 - 34*t} ${100 - 63*t} l19 -12 Q${198 - 4*t} ${74 - 49*t} 165 135`}
-            stroke-width={index % 6 === 0 ? 1.1 : .55} />
-        })}
-      </g>
-    </g>
-  )}
-</svg>
+</svg>}
 
 <style>
   .catalog-art { width: min(100%, 215px); height: auto; display: block; color: #575746; }
-  .projects g, .featured g, .fold, .leaves { transition: transform 320ms ease, color 220ms ease; }
+  .projects g, .featured g, .fold { transition: transform 320ms ease, color 220ms ease; }
   .projects .active { transform: translate(13px, -5px); color: var(--ink); }
   .featured .active { transform: translateY(-8px); color: var(--ink); }
   .snippets .active .fold { transform: translate(6px, -6px); color: var(--ink); }
-  .leaves { transform-origin: 147px 145px; }
-  .writing.active .leaves { transform: rotate(-6deg); }
   @media (prefers-reduced-motion: reduce) {
-    .projects g, .featured g, .fold, .leaves { transition: none; }
-    .projects .active, .featured .active, .snippets .active .fold, .writing.active .leaves { transform: none; }
+    .projects g, .featured g, .fold { transition: none; }
+    .projects .active, .featured .active, .snippets .active .fold { transform: none; }
   }
 </style>
