@@ -30,7 +30,7 @@ const schema = {
   publisher: author,
 }
 ---
-<Layout title={`${title} — Marcos Oliveira`} {description} type="article">
+<Layout noindex title={`${title} — Marcos Oliveira`} {description} type="article">
   <Fragment slot="head">
     <meta property="article:published_time" content={date} />
     <meta property="article:author" content={author.name} />

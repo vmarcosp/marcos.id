@@ -25,6 +25,6 @@ date: "2026-09-26"
 ---
 ```
 
-Add technical snippets under `src/content/snippets/`. Follow an existing file for its index label, title, category, description, date, and order. Both collections populate their own index, individual pages, and the sitemap.
+Add technical snippets under `src/content/snippets/`. Follow an existing file for its index label, title, category, description, date, and order. Snippets populate the public index, individual pages, and the sitemap. Writing is a private preview. Run `WRITING_PREVIEW=1 pnpm build` and `WRITING_PREVIEW=1 pnpm preview`, then open `/writing/`. The preview builds into `.writing-preview/`. Only `dist/` goes to the public host.
 
 Project and featured entries live in `src/lib/catalog.ts`. Design decisions live in [DESIGN.md](DESIGN.md).

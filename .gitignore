@@ -10,3 +10,4 @@ dist/
 .DS_Store
 # Local visual studies from the design sessions.
 /design/logo/
+/.writing-preview/

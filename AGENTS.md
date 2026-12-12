@@ -14,7 +14,7 @@ Read `DESIGN.md` and `PRODUCT.md` before changing the interface or published con
 - Place shared document metadata, navigation and the footer in `src/layouts/Layout.astro`.
 - Use the catalog component for Projects, Featured, Snippets, and Writing. Detail pages share the reading layout.
 - Put article sources in `articles/<slug>.md(x)`. Require a title, description, and ISO date. Use kebab-case slugs. Prefix a draft filename with an underscore.
-- Put snippets in `src/content/snippets/`. Their frontmatter defines the index entry. Collections feed static paths and `src/pages/sitemap.xml.ts`.
+- Put snippets in `src/content/snippets/`. Their frontmatter defines the index entry. Snippets feed the public sitemap. Keep Writing routes in `src/preview/writing/` and out of the public menu and build.
 - Edit project and featured data in `src/lib/catalog.ts`. Keep the original English copy and link destinations when editing the presentation.
 
 ## Interaction
