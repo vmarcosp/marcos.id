@@ -1,0 +1,82 @@
+---
+import CatalogArt from './CatalogArt.astro'
+import type { CatalogEntry, CatalogKind } from '../../lib/catalog'
+
+interface Props {
+  kind: CatalogKind
+  title: string
+  description: string
+  entries: CatalogEntry[]
+}
+const { kind, title, description, entries } = Astro.props
+---
+<section class="catalog" data-catalog>
+  <div class="catalog-intro">
+    <div>
+      <h1>{kind === 'projects' ? <>Build. <i>Ship.</i></> : title}</h1>
+      <p>{description}</p>
+    </div>
+    <CatalogArt kind={kind} count={entries.length} />
+  </div>
+  {entries.length > 0 ? (
+    <ol class="entries">
+      {entries.map((entry, index) => {
+        const external = /^https?:\/\//.test(entry.href)
+        return (
+          <li>
+            <a href={entry.href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} data-index={index}>
+              <div class="entry">
+                <h2>{entry.name}</h2>
+                <span class="leader" aria-hidden="true"></span>
+                {kind === 'writing' ? <time datetime={entry.date}>{entry.label}</time> : <span class="label">{entry.label}</span>}
+              </div>
+              <p>{entry.description}</p>
+            </a>
+          </li>
+        )
+      })}
+    </ol>
+  ) : <p class="empty">Nothing here yet.</p>}
+</section>
+
+<script>
+  for (const catalog of document.querySelectorAll('[data-catalog]')) {
+    const art = catalog.querySelector('svg')
+    const items = Array.from(catalog.querySelectorAll<HTMLAnchorElement>('a[data-index]'))
+    const highlight = () => {
+      const active = items.find(item => item.matches(':focus-visible')) ?? items.find(item => item.matches(':hover'))
+      art?.classList.toggle('active', Boolean(active))
+      art?.querySelectorAll('[data-entry]').forEach(layer => {
+        layer.classList.toggle('active', layer.getAttribute('data-entry') === active?.dataset.index)
+      })
+    }
+    for (const item of items) {
+      for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) item.addEventListener(event, highlight)
+    }
+  }
+</script>
+
+<style>
+  .catalog {
+    width: min(960px, 100%); margin-inline: auto; padding: 48px 32px;
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 40px; align-items: start;
+  }
+  h1, h2, .label, time { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+  h1 { margin: 0; font-size: 36px; line-height: 1; letter-spacing: -.035em; }
+  .catalog-intro p { font: 15px/1.5 'DM Sans', sans-serif; max-width: 265px; color: #5e5b4e; margin: 12px 0; }
+  .entries { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+  li { border-bottom: 1px solid var(--rule); }
+  .entries a { display: block; color: inherit; text-decoration: none; padding: 10px 2px; }
+  .entry { display: flex; align-items: baseline; gap: 10px; }
+  h2 { font-size: 23px; line-height: 1.05; letter-spacing: -.025em; margin: 0; }
+  .leader { flex: 1; min-width: 12px; height: 2px; background: radial-gradient(circle, #938d7e 1px, transparent 1.2px) left center / 7px 2px repeat-x; }
+  .label, time { font-size: 17px; font-style: italic; white-space: nowrap; }
+  .entries p, .empty { font: 14px/1.45 'DM Sans', sans-serif; margin: 4px 0 0; color: #58584d; }
+  .entries a:is(:hover, :focus-visible) h2 { font-style: italic; }
+  @media (max-width: 767px) {
+    .catalog { display: block; padding: 28px var(--gutter, 23px) 32px; }
+    .catalog-intro { display: grid; grid-template-columns: 1fr minmax(74px, 25%); align-items: center; gap: 12px; margin-bottom: 20px; }
+    h1 { font-size: 32px; }
+    .catalog-intro p { margin-bottom: 0; }
+  }
+</style>

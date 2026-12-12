@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import Catalog from '../../components/catalog/Catalog.astro'
+import JsonLd from '../../components/catalog/JsonLd.astro'
+import { getWriting, formatDate } from '../../lib/writing'
+
+const description = 'Notes that need more than a snippet.'
+const articles = await getWriting()
+const entries = articles.map(({ id, data }) => ({
+  name: data.title,
+  description: data.description,
+  label: formatDate(data.date),
+  date: data.date,
+  href: `/writing/${id}`,
+}))
+const author = { '@type': 'Person', name: 'Marcos Oliveira' }
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Writing',
+  description,
+  url: new URL('/writing', Astro.site).href,
+  inLanguage: 'en',
+  author: { ...author, url: Astro.site?.origin },
+  blogPost: entries.map(entry => ({
+    '@type': 'BlogPosting',
+    headline: entry.name,
+    description: entry.description,
+    datePublished: entry.date,
+    url: new URL(entry.href, Astro.site).href,
+    author,
+  })),
+}
+---
+<Layout noindex title="Writing — Marcos Oliveira" {description}>
+  <JsonLd data={schema} />
+  <Catalog kind="writing" title="Writing." {description} {entries} />
+</Layout>

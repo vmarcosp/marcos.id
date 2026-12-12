@@ -1,0 +1,44 @@
+---
+import { render } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import Reading from '../../layouts/Reading.astro'
+import JsonLd from '../../components/catalog/JsonLd.astro'
+import { getWriting, formatDate, readingTime } from '../../lib/writing'
+
+export async function getStaticPaths() {
+  const articles = await getWriting()
+  return articles.map(({ id, source }) => ({ params: { slug: id }, props: { source } }))
+}
+
+const { source } = Astro.props
+const { title, description, date } = source.data
+const { Content } = await render(source)
+const author = { '@type': 'Person', name: 'Marcos Oliveira', url: Astro.site?.origin }
+const url = new URL(`/writing/${Astro.params.slug}`, Astro.site).href
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: date,
+  dateModified: date,
+  inLanguage: 'en',
+  mainEntityOfPage: url,
+  url,
+  image: new URL('/og.jpg', Astro.site).href,
+  author,
+  publisher: author,
+}
+---
+<Layout noindex title={`${title} — Marcos Oliveira`} {description} type="article">
+  <Fragment slot="head">
+    <meta property="article:published_time" content={date} />
+    <meta property="article:author" content={author.name} />
+    <meta name="author" content={author.name} />
+  </Fragment>
+  <JsonLd data={schema} />
+  <Reading kind="writing" {title} lede={description}>
+    <p class="meta" slot="meta"><time datetime={date}>{formatDate(date)}</time><span>{readingTime(source.body)}</span></p>
+    <Content />
+  </Reading>
+</Layout>

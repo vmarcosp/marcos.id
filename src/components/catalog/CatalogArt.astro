@@ -1,0 +1,62 @@
+---
+import WritingLeaves from './WritingLeaves.astro'
+import type { CatalogKind } from '../../lib/catalog'
+
+interface Props {
+  kind: CatalogKind
+  count?: number
+}
+const { kind, count = 1 } = Astro.props
+const indices = (length: number) => Array.from({ length }, (_, index) => index)
+---
+{kind === 'writing' ? <WritingLeaves /> : <svg class:list={['catalog-art', kind]} viewBox="0 0 300 200" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+  {kind === 'projects' && indices(count).reverse().map(index => {
+    const y = 22 + index * 11
+    return (
+      <g data-entry={index}>
+        <path d={`M141 ${y} q63 42 119 38 l-108 37 q-56 4 -119 -38 Z`} fill="var(--paper)" stroke-width=".7" />
+        {indices(27).map(line => {
+          const t = line / 26
+          return <path d={`M${141 - t * 108} ${y + 37 * t} q63 42 119 38`} stroke-width={line % 26 === 0 ? 1 : .55} />
+        })}
+      </g>
+    )
+  })}
+  {kind === 'featured' && indices(7).map(index => {
+    const x = 41 + index * 32
+    const y = 124 - index * 7
+    const height = 21 + 42 * Math.sin((index + 1) * Math.PI / 8)
+    return (
+      <g data-entry={index}>
+        {indices(7).map(line => (
+          <ellipse cx={x + line * 2} cy={y - line * .42} rx={height / 3.5} ry={height}
+            transform={`rotate(-20 ${x + line * 2} ${y - line * .42})`}
+            stroke-width={line === 6 ? 1 : .56} />
+        ))}
+      </g>
+    )
+  })}
+  {kind === 'snippets' && indices(2).map(index => (
+    <g data-entry={index} transform={`translate(${52 + index * 73}, ${42 - index * 10})`}>
+      <g class="fold">
+        {indices(19).map(line => {
+          const x = line * 2.5
+          const y = line * 1.15
+          return <path d={`M${x + 41} ${y} l-36 49 46 25 -26 43`} stroke-width={line % 18 === 0 ? 1.3 : .65} />
+        })}
+      </g>
+    </g>
+  ))}
+</svg>}
+
+<style>
+  .catalog-art { width: min(100%, 215px); height: auto; display: block; color: #575746; }
+  .projects g, .featured g, .fold { transition: transform 320ms ease, color 220ms ease; }
+  .projects .active { transform: translate(13px, -5px); color: var(--ink); }
+  .featured .active { transform: translateY(-8px); color: var(--ink); }
+  .snippets .active .fold { transform: translate(6px, -6px); color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) {
+    .projects g, .featured g, .fold { transition: none; }
+    .projects .active, .featured .active, .snippets .active .fold { transform: none; }
+  }
+</style>

@@ -1,0 +1,175 @@
+---
+import Layout from '../layouts/Layout.astro'
+import largeLight from '../assets/light-large.webp'
+import smallLight from '../assets/light-small.webp'
+
+const description = 'Software engineer from Brazil working on FastStore and Checkout at VTEX, with a focus on AI engineering.'
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Marcos Oliveira',
+    description,
+    jobTitle: 'Software Engineer',
+    worksFor: { '@type': 'Organization', name: 'VTEX' },
+  },
+}
+const ribs = Array.from({ length: 31 }, (_, index) => (index / 30) * 2 - 1)
+---
+
+<Layout title="Marcos Oliveira" description={description} home>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <section class="hero" aria-labelledby="name">
+    <div class="hero-stage">
+      <div class="light-study" role="img" aria-label="Two floating forms woven from flecks of light">
+        <img class="light-large" src={largeLight.src} width={largeLight.width} height={largeLight.height} alt="" />
+        <img class="light-small" src={smallLight.src} width={smallLight.width} height={smallLight.height} alt="" />
+        <canvas id="light" aria-hidden="true"></canvas>
+      </div>
+      <h1 id="name">Marcos<br /> <i>Oliveira</i></h1>
+      <div class="controls" hidden>
+        <button type="button" class="shift">Shift light <span aria-hidden="true">↗</span></button>
+        <button type="button" class="motion" aria-label="Pause animation">Ⅱ</button>
+      </div>
+    </div>
+  </section>
+  <section id="biography" class="reading" aria-label="Biography">
+    <p class="intro">
+      Software engineer from Brazil. I build storefronts and developer tools using <strong>AI</strong>,
+      <strong>TypeScript</strong> and <strong>functional programming</strong>.
+    </p>
+    <div class="essay">
+      <svg class="echo" viewBox="0 0 320 190" fill="none" stroke="#655e4c" stroke-width=".75" aria-hidden="true">
+        {ribs.map(rib => <path d={`M18 148 C92 ${86 + rib * 74} 194 ${99 + rib * 61} 302 37`} />)}
+      </svg>
+      <div>
+        <p>I’ve spent the past 12 years building products and the tools behind them, mostly with JavaScript, React and ReScript. At <a href="https://vtex.com">VTEX</a>, I’m working on building and maintaining its storefront framework and Checkout.</p>
+        <p>Although I’m a front-end specialist, my focus now is AI engineering. I’m building AI into <a href="https://developers.vtex.com/docs/guides/faststore">FastStore</a> and working on how AI interacts with it. I am also very interested in reading, the arts, gaming and productivity stuff.</p>
+        <p>Outside work, I used to maintain <a href="/projects">ReScript libraries</a> and have helped organize the community and teach courses. I also turned <a href="https://bettervim.com">my Vim config</a> into a product. People actually buy it, which still surprises me.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '../scripts/home'
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-bottom: clamp(48px, 6vw, 96px);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: url('/grain.png') repeat 0 0 / 144px 144px;
+    opacity: .09;
+    mix-blend-mode: screen;
+    mask-image: linear-gradient(115deg, transparent 6%, #000 61%, transparent 97%);
+  }
+  .hero-stage {
+    position: relative;
+    height: clamp(470px, 72svh, 780px);
+    container-type: size;
+  }
+  .light-study, canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  canvas { touch-action: pan-y }
+  .light-study img {
+    --diameter: min(51.2cqw, 121.6cqh);
+    position: absolute;
+    height: auto;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .light-study[data-painted] img { visibility: hidden }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 650px),
+         (prefers-reduced-motion: no-preference) and (hover: none) and (pointer: coarse) {
+    .light-study:not([data-painted]) img {
+      animation: drift 16s ease-in-out infinite alternate paused;
+    }
+    .light-study:not([data-painted]) .light-small { animation-direction: alternate-reverse; animation-duration: 13s }
+    .light-study.drifting:not([data-painted]) img { animation-play-state: running }
+    @keyframes drift {
+      from { transform: translate(-50%, -50%) rotate(0) }
+      to { transform: translate(-48%, -52%) rotate(8deg) }
+    }
+  }
+  .light-large { left: 72%; top: 46%; width: var(--diameter) }
+  .light-small { left: 46%; top: 40%; width: calc(var(--diameter) * .43) }
+  h1 {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 8%;
+    margin: 0;
+    pointer-events: none;
+    font: 400 clamp(90px, 11.6vw, 188px)/.79 'Instrument Serif', Georgia, serif;
+    letter-spacing: -.044em;
+  }
+  h1 i { font-weight: 400; margin-left: .21em }
+  .controls {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 6%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .controls[hidden] { display: none }
+  button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: 14px 'DM Sans', sans-serif;
+    cursor: pointer;
+    padding: 9px 4px;
+  }
+  .motion { border: 1px solid #ffffff66; border-radius: 50%; width: 36px; height: 36px; font-size: 13px }
+  .shift span { display: inline-block; margin-left: 8px }
+  .reading { padding: clamp(45px, 7vw, 108px) var(--gutter) }
+  .intro {
+    max-width: 1100px;
+    margin: 0;
+    font: 400 clamp(34px, 4.7vw, 76px)/1.08 'Instrument Serif', Georgia, serif;
+    letter-spacing: -.025em;
+  }
+  .intro strong { font-style: italic; font-weight: 400; color: #69674e }
+  .essay {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr;
+    gap: 8%;
+    border-top: 1px solid #c3bfb1;
+    margin-top: 60px;
+    padding-top: 40px;
+  }
+  .essay p { max-width: 580px; margin: 0 0 20px; font: 17px/1.65 'DM Sans', sans-serif }
+  .essay a { text-decoration: underline; text-underline-offset: .18em }
+  .echo { width: min(85%, 250px); aspect-ratio: 320 / 190; place-self: center; display: block }
+  @media (max-width: 650px) {
+    .hero-stage { height: 570px; max-height: 80svh }
+    h1 { font-size: clamp(82px, 18vw, 112px); bottom: 10% }
+    .light-study img { --diameter: min(75.2cqw, 121.6cqh) }
+    .light-large { left: 62%; top: 30% }
+    .light-small { left: 18%; top: 36% }
+    .controls { bottom: 2% }
+    .essay { display: block; margin-top: 32px; padding-top: 18px }
+    .echo { width: min(55%, 180px); margin: 0 auto 26px }
+  }
+  @media (max-width: 650px) and (max-height: 520px) {
+    .hero-stage { min-height: 340px }
+    h1 { bottom: 15% }
+  }
+</style>

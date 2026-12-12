@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /private/
+
+Host: https://marcos.id
+Sitemap: https://marcos.id/sitemap.xml

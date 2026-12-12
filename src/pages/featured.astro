@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Catalog from '../components/catalog/Catalog.astro'
+import JsonLd from '../components/catalog/JsonLd.astro'
+import { featured, itemList } from '../lib/catalog'
+
+const description = 'Talks, podcasts and workshops where I could share my knowledge, mainly about ReScript.'
+---
+<Layout title="Featured — Marcos Oliveira" {description}>
+  <JsonLd data={itemList(featured, Astro.site!, 'featured', 'Featured Items with Marcos Oliveira')} />
+  <Catalog kind="featured" title="Featured." {description} entries={featured} />
+</Layout>

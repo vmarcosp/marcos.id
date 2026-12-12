@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Catalog from '../components/catalog/Catalog.astro'
+import JsonLd from '../components/catalog/JsonLd.astro'
+import { projects, itemList } from '../lib/catalog'
+
+const description = "Projects, experiments, and open-source contributions I've had the privilege to create or maintain."
+---
+<Layout title="Projects — Marcos Oliveira" {description}>
+  <JsonLd data={itemList(projects, Astro.site!, 'projects', 'Projects by Marcos Oliveira')} />
+  <Catalog kind="projects" title="Build. Ship." {description} entries={projects} />
+</Layout>

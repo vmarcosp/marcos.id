@@ -1,0 +1,64 @@
+@import "tailwindcss" source("../");
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-regular.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans.woff2") format("woff2");
+  font-display: swap;
+}
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", Arial, sans-serif;
+}
+:root {
+  --ink: #20241f;
+  --paper: #f1eddf;
+  --rule: #c9c5b8;
+  --gutter: clamp(23px, 6vw, 100px);
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+}
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(rgb(241 237 223 / 92%), rgb(241 237 223 / 92%)), url('/grain.png') repeat var(--paper);
+}
+main { flex: 1; min-width: 0; }
+a { text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+button { cursor: pointer; }
+.site-header,.site-footer { padding-inline: var(--gutter); }
+.site-header { position: relative; padding-block: 12px; }
+.site-header::after {
+  content: ""; position: absolute; bottom: 0; inset-inline: var(--gutter);
+  height: 1px; background: currentColor; opacity: .2;
+}
+.site-header.home { background: var(--ink); color: var(--paper); }
+.brand { font: 64px/.8 var(--font-serif); padding-top: 14px; letter-spacing: -.09em; }
+.site-nav { column-gap: clamp(14px, 2.4vw, 40px); }
+.site-nav a { font: 18px/1.4 var(--font-serif); padding-block: 9px; }
+.site-nav a:is(:hover,[aria-current]),.site-footer a:hover { text-decoration: underline; }
+.site-footer { padding-block: 28px; border-top: 1px solid var(--rule); }
+.site-footer .email { font: clamp(22px, 2.3vw, 30px)/1.1 var(--font-serif); }
+.site-footer.home .email { font-size: clamp(26px, 4vw, 56px); }
+.site-footer .meta { margin-top: 18px; font-size: 14px; }
+.site-footer a { text-decoration: underline; }
+.skip { position: absolute; z-index: 4; left: 12px; top: 12px; padding: 8px 14px; background: var(--paper); color: var(--ink); }
+.skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 680px) {
+  .site-header { flex-wrap: wrap; gap: 2px 18px; }
+  .brand { font-size: 46px; }
+  .site-nav { gap: 0 13px; flex-wrap: wrap; }
+  .site-nav a { font-size: 16px; }
+}

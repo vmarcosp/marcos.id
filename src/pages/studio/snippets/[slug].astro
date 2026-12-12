@@ -1,0 +1,141 @@
+---
+import { getCollection, render } from 'astro:content'
+import Layout from '../../../layouts/Layout.astro'
+import Reading from '../../../layouts/Reading.astro'
+
+export async function getStaticPaths() {
+  const snippets = await getCollection('snippets')
+  return snippets.map(source => ({ params: { slug: source.id }, props: { source } }))
+}
+const { source } = Astro.props
+const { title, description, category } = source.data
+const { Content } = await render(source)
+---
+<Layout title={`${title} — Marcos Oliveira`} {description} type="article">
+  <Reading kind="snippets" {title}>
+    <p class="meta" slot="meta">{category}</p>
+    <Content />
+  </Reading>
+</Layout>
+
+<script>
+  async function copyCode(code: HTMLElement) {
+    if (navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '')
+        return true
+      } catch {
+        // An embedded preview can deny clipboard permission.
+      }
+    }
+    // HTTP previews can still copy the selected text during a user gesture.
+    const selection = window.getSelection()
+    if (!selection) return false
+    const range = document.createRange()
+    range.selectNodeContents(code)
+    selection.removeAllRanges()
+    selection.addRange(range)
+    try {
+      if (!document.execCommand('copy')) return false
+      selection.removeAllRanges()
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  let audio: AudioContext | undefined
+  function unlockSound() {
+    try {
+      audio ??= new AudioContext()
+      if (audio.state === 'suspended') void audio.resume().catch(() => {})
+    } catch {
+      // Clipboard feedback also works in browsers without audio.
+    }
+  }
+
+  function paperClick() {
+    if (audio?.state !== 'running') return
+    const duration = .09
+    const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * duration), audio.sampleRate)
+    const samples = buffer.getChannelData(0)
+    for (let i = 0; i < samples.length; i++) {
+      const t = i / audio.sampleRate
+      const echo = Math.max(0, t - .035)
+      const envelope = Math.exp(-120 * t) + (t > .035 ? .55 * Math.exp(-140 * echo) : 0)
+      samples[i] = (Math.random() * 2 - 1) * envelope * .13
+    }
+    const source = audio.createBufferSource()
+    source.buffer = buffer
+    const filter = audio.createBiquadFilter()
+    filter.type = 'bandpass'
+    filter.frequency.value = 1900
+    filter.Q.value = .7
+    source.connect(filter).connect(audio.destination)
+    source.onended = () => { source.disconnect(); filter.disconnect() }
+    source.start()
+  }
+
+  for (const code of document.querySelectorAll<HTMLElement>('.prose pre > code')) {
+    const block = code.parentElement!
+    const wrap = document.createElement('div')
+    wrap.className = 'snippet-block'
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.setAttribute('aria-label', 'Copy code')
+    button.title = 'Copy code'
+    button.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+      <path class="back-sheet" d="M6 16H4V3h11v2"/>
+      <rect class="front-sheet" x="8" y="7" width="12" height="14" rx="1.4"/>
+      <path class="check-stroke" pathLength="1" d="m6 12 4 4 8-9"/>
+      <path class="error-stroke" d="m8 8 8 8m0-8-8 8"/>
+    </svg>`
+    const status = document.createElement('span')
+    status.setAttribute('role', 'status')
+    status.className = 'sr-only'
+    block.before(wrap)
+    wrap.append(block, button, status)
+
+    let reset: number
+    button.addEventListener('click', async () => {
+      unlockSound()
+      const copied = await copyCode(code)
+      clearTimeout(reset)
+      button.dataset.state = copied ? 'copied' : 'error'
+      status.textContent = copied ? 'Copied!' : 'Copy manually'
+      if (copied) paperClick()
+      reset = window.setTimeout(() => {
+        delete button.dataset.state
+        status.textContent = ''
+      }, 1450)
+    })
+  }
+</script>
+
+<style is:global>
+  .snippet-block { position: relative; margin: 16px 0 24px; }
+  .snippet-block > button {
+    position: absolute; inset: 2px 2px auto auto;
+    display: grid; place-items: center; width: 40px; height: 40px;
+    color: #575746; background: #e8e4d6; border-radius: 50%;
+  }
+  .snippet-block button svg { width: 18px; height: 18px; }
+  .snippet-block button:hover { color: var(--ink); }
+  .prose .snippet-block > pre { margin: 0; padding-right: 44px; }
+  .snippet-block .check-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .snippet-block .error-stroke { opacity: 0; }
+  .snippet-block [data-state] :is(.back-sheet,.front-sheet) { opacity: 0; }
+  .snippet-block [data-state="copied"] .check-stroke { stroke-dashoffset: 0; }
+  .snippet-block [data-state="error"] .error-stroke { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .snippet-block :is(.front-sheet,.back-sheet) { transition: transform .18s, opacity .16s; }
+    .snippet-block [data-state="copied"] .back-sheet { transform: translate(4px,4px); }
+    .snippet-block [data-state="copied"] .front-sheet { transform: translate(-2px,-2px); }
+    .snippet-block [data-state="copied"] .check-stroke { transition: stroke-dashoffset .24s .10s ease-out; }
+    .snippet-block [data-state="copied"]::after {
+      content: ""; position: absolute; inset: 7px; border: 1px solid currentColor;
+      border-radius: 50%; pointer-events: none; animation: copy-ring .52s ease-out both;
+    }
+    @keyframes copy-ring { from { opacity: .4; transform: scale(.45); } to { opacity: 0; transform: scale(1.23); } }
+  }
+</style>

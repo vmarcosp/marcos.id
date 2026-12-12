@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../../../layouts/Layout.astro'
+import Catalog from '../../../components/catalog/Catalog.astro'
+import JsonLd from '../../../components/catalog/JsonLd.astro'
+import { itemList } from '../../../lib/catalog'
+
+const description = "Quick and minimalist solutions for TypeScript, ReScript, React, Shell, TMUX, Neovim, and Lua. Snippets I couldn't live without."
+const snippets = await getCollection('snippets')
+const entries = snippets.sort((a, b) => a.data.order - b.data.order).map(({ id, data }) => ({
+  name: data.name,
+  description: data.description,
+  label: data.category,
+  date: data.date,
+  href: `/studio/snippets/${id}`,
+}))
+---
+<Layout title="Snippets — Marcos Oliveira" {description}>
+  <JsonLd data={itemList(entries, Astro.site!, 'snippets')} />
+  <Catalog kind="snippets" title="Snippets." {description} {entries} />
+</Layout>
