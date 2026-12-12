@@ -10,7 +10,7 @@ const { kind, title, lede } = Astro.props
 const writing = kind === 'writing'
 const href = writing ? '/writing' : '/studio/snippets'
 ---
-<article class="reading">
+<article class="reading" data-kind={kind}>
   <header class="title-block">
     <div>
       <h1>{title}</h1>
@@ -26,6 +26,12 @@ const href = writing ? '/writing' : '/studio/snippets'
 </article>
 
 <style>
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/ibm-plex-mono.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
   .reading {
     width: min(960px, 100%); margin-inline: auto; padding: 48px 32px;
     display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 40px; align-items: start;
@@ -58,6 +64,10 @@ const href = writing ? '/writing' : '/studio/snippets'
     padding: 15px; overflow-x: auto; margin: 16px 0 24px; border-left: 2px solid #9c9b87; line-height: 1.6;
   }
   .prose :global(code) { font-family: ui-monospace, monospace; font-size: .85em; }
+  [data-kind="snippets"] .prose :global(code) {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .9rem;
+  }
   .prose :global(pre span) { color: inherit !important; }
   .prose :global(:not(pre) > code) { background: #e8e4d6; padding: .12em .26em; }
   .prose :global(img) { max-width: 100%; height: auto; }
