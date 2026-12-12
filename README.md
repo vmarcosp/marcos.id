@@ -1,2 +1,30 @@
-# `**`
-A [space](https://marcos.id) to share my projects & thoughts 💡
+# marcos.id
+
+My personal site for projects, technical snippets, talks, and longer notes. Astro builds the site as static HTML. TypeScript handles the interactions and Tailwind supplies the shared layout utilities.
+
+## Local development
+
+Use Node.js 22.23.4 or later and the pnpm version in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Run `pnpm check` for type diagnostics. Run `pnpm build` and `pnpm preview` to inspect the production output. Deploy the contents of `dist/` to a static host that serves directory indexes and uses `404.html` for missing paths.
+
+## Publishing
+
+Add an article under `articles/` using a lowercase, kebab-case filename and a Markdown or MDX extension. The filename becomes its URL under `/writing/`.
+
+```yaml
+---
+title: A place for the longer note
+description: Snippets stay short. This is where a note can take a minute.
+date: "2026-09-26"
+---
+```
+
+Add technical snippets under `src/content/snippets/`. Follow an existing file for its index label, title, category, description, date, and order. Both collections populate their own index, individual pages, and the sitemap.
+
+Project and featured entries live in `src/lib/catalog.ts`. Design decisions live in [DESIGN.md](DESIGN.md).

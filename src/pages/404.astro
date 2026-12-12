@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro'
+const strands = Array.from({ length: 26 }, (_, index) => {
+  const y = index * 2
+  return `M4 ${55+y} Q72 ${5+y} 122 ${43+y*.2} M151 ${32+y*.2} Q195 ${12+y} 236 ${50+y}`
+})
+---
+<Layout title="Page not found — Marcos Oliveira" description="This page is not here." noindex>
+  <section class="missing">
+    <div><h1>This page is not here.</h1><a href="/">About <span aria-hidden="true">↗</span></a></div>
+    <svg viewBox="0 0 240 112" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">
+      {strands.map(d => <path d={d} />)}
+    </svg>
+  </section>
+</Layout>
+<style>
+  .missing { max-width: 960px; margin: auto; padding: clamp(44px, 8vw, 110px) var(--gutter); display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between; }
+  h1 { font: 40px/1.05 var(--font-serif); margin-bottom: 18px; }
+  a { text-decoration: underline; }
+  svg { width: min(100%, 220px); color: #655e4c; }
+  @media (prefers-reduced-motion: no-preference) {
+    path { transition: transform .35s; }
+    .missing:has(a:is(:hover,:focus-visible)) path:nth-child(odd) { transform: translateY(-3px); }
+  }
+</style>

@@ -1,23 +1,22 @@
-# AGENTS.md
+# Working on marcos.id
 
-## ReScript
-
-- UI lives in `.res` files. ReScript compiles them in place to `*.res.js` (gitignored). Never edit `.res.js`.
-- Run `pnpm rs:dev` next to `pnpm dev`. Without it, `.res.js` imports are missing or stale.
-- Each route `page.js` is a thin JS wrapper that re-exports `make` from the sibling `.res.js`. Next.js-only APIs (metadata, `generateStaticParams`) stay in `page.js`.
-- `ShienBelt` is opened globally (`-open ShienBelt`). It provides `s` (`React.string`), `css` (loads a CSS module relative to the `.res` file) and `clsx`.
+Read `DESIGN.md` and `PRODUCT.md` before changing the interface or published content.
 
 ## Build
 
-- Static export (`output: 'export'`). No server runtime, no API routes, no image optimization.
-- No tests or linter. Verify with `pnpm build`, which compiles ReScript and then runs Next.js.
-- Do not run `pnpm sync`. It commits everything as `*` and pushes to `main`.
+- Use pnpm with the Node.js version range in `package.json`.
+- Run `pnpm dev` for local development. Astro compiles pages, TypeScript, MDX, and Tailwind together.
+- Run `pnpm check` and `pnpm build` before finishing a change. Use `pnpm preview` to inspect the static output in `dist/`.
+- Keep URLs compatible with existing inbound links. The deployment serves directory indexes and a custom `404.html`.
 
-## Content
+## Pages and content
 
-- Writing: add `articles/<slug>.md(x)` at the repo root. Frontmatter needs `title`, `description` and `date` (`YYYY-MM-DD`). The build fails on missing fields or non-kebab-case slugs. Routes and sitemap entries are automatic.
-- Snippets: add `src/app/studio/snippets/<name>/page.mdx`. Also list it by hand in `Snippets.res` and `src/app/sitemap.js`.
+- Place shared document metadata, navigation and the footer in `src/layouts/Layout.astro`.
+- Use the catalog component for Projects, Featured, Snippets, and Writing. Detail pages share the reading layout.
+- Put article sources in `articles/<slug>.md(x)`. Require a title, description, and ISO date. Use kebab-case slugs. Prefix a draft filename with an underscore.
+- Put snippets in `src/content/snippets/`. Their frontmatter defines the index entry. Collections feed static paths and `src/pages/sitemap.xml.ts`.
+- Edit project and featured data in `src/lib/catalog.ts`. Keep the original English copy and link destinations when editing the presentation.
 
-## Design
+## Interaction
 
-- Read `DESIGN.md` and `PRODUCT.md` before UI changes.
+Render text, navigation, and illustrations in the static document. Enhance the home sculpture and catalog engravings in the browser. Respect reduced motion and verify pointer, touch, and keyboard behavior. Check the smallest supported layout with long titles and code blocks.

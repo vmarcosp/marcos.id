@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content'
+import Layout from '../../../layouts/Layout.astro'
+import Reading from '../../../layouts/Reading.astro'
+
+export async function getStaticPaths() {
+  const snippets = await getCollection('snippets')
+  return snippets.map(source => ({ params: { slug: source.id }, props: { source } }))
+}
+const { source } = Astro.props
+const { title, description, category } = source.data
+const { Content } = await render(source)
+---
+<Layout title={`${title} — Marcos Oliveira`} {description} type="article">
+  <Reading kind="snippets" {title}>
+    <p class="meta" slot="meta">{category}</p>
+    <Content />
+  </Reading>
+</Layout>

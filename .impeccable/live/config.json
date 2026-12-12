@@ -1,6 +1,6 @@
 {
-  "files": ["src/app/layouts/Layout.res"],
+  "files": ["src/layouts/Layout.astro"],
   "insertBefore": "</body>",
-  "commentSyntax": "jsx",
+  "commentSyntax": "html",
   "cspChecked": true
 }
