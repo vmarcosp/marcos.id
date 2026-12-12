@@ -1,6 +1,6 @@
 # marcos.id
 
-Marcos Oliveira is a UI engineer in Brazil. This site is his public record of the products, tools, writing, and talks he wants to share.
+Marcos Oliveira is a software engineer in Brazil. This site is his public record of the products, tools, writing, and talks he wants to share.
 
 ## Where things live
 

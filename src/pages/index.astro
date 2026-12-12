@@ -3,15 +3,15 @@ import Layout from '../layouts/Layout.astro'
 import largeLight from '../assets/light-large.webp'
 import smallLight from '../assets/light-small.webp'
 
-const description = 'UI engineer focused on crafting outstanding products and tools.'
+const description = 'Software engineer from Brazil working on FastStore at VTEX, AI engineering, and open-source developer tools.'
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   mainEntity: {
     '@type': 'Person',
     name: 'Marcos Oliveira',
-    description: 'UI engineer from Brazil, specializing in JavaScript, ReScript, React, and functional programming.',
-    jobTitle: 'UI Engineer',
+    description,
+    jobTitle: 'Software Engineer',
     worksFor: { '@type': 'Organization', name: 'VTEX' },
   },
 }
@@ -36,17 +36,17 @@ const ribs = Array.from({ length: 31 }, (_, index) => (index / 30) * 2 - 1)
   </section>
   <section id="biography" class="reading" aria-label="Biography">
     <p class="intro">
-      UI engineer from Brazil, crafting outstanding products and tools using <strong>JavaScript</strong>,
-      <strong>ReScript</strong>, <strong>React</strong> and <strong>functional programming</strong>.
+      Software engineer from Brazil. I build storefronts and developer tools using <strong>AI</strong>,
+      <strong>TypeScript</strong> and <strong>functional programming</strong>.
     </p>
     <div class="essay">
       <svg class="echo" viewBox="0 0 320 190" fill="none" stroke="#655e4c" stroke-width=".75" aria-hidden="true">
         {ribs.map(rib => <path d={`M18 148 C92 ${86 + rib * 74} 194 ${99 + rib * 61} 302 37`} />)}
       </svg>
       <div>
-        <p>For the past 10 years, I’ve specialized in ui engineering, focusing on creating seamless user experiences and efficient developer tools.</p>
-        <p>Currently, I’m working at <a href="https://vtex.com">VTEX</a>, where I play a pivotal role in building the new Checkout platform. I’m also heavily involved in improving VTEX’s extensibility ecosystem, ensuring a top-notch developer experience for digital commerce extensibility.</p>
-        <p>A huge fan of vim and ReScript, I’ve been an active organizer and open-source maintainer, creating numerous ReScript libraries, courses and initiatives. I’ve also productified <a href="https://bettervim.com">my vim config</a> and now sell it as a product (surprisingly, people actually buy it).</p>
+        <p>I’ve spent the past 10 years building interfaces and the tools behind them, mostly with JavaScript, React and ReScript. At <a href="https://vtex.com">VTEX</a>, that’s taken me from the Checkout platform to FastStore, our storefront framework.</p>
+        <p>My focus now is AI engineering. I’m building AI into FastStore and working on how developers extend it. I write specs for changes in Rust, TypeScript, Node.js and GraphQL, give coding agents access to tools through MCP, and build the checks they use to test their work against the spec.</p>
+        <p>Outside work, I maintain ReScript libraries and have helped organize the community and teach courses. I also turned <a href="https://bettervim.com">my Vim config</a> into a product. People actually buy it, which still surprises me.</p>
       </div>
     </div>
   </section>
