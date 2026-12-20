@@ -1,0 +1,197 @@
+---
+interface Props {
+  slug: string
+  preview?: boolean
+}
+const { slug, preview = false } = Astro.props
+const lines = (count: number, make: (i: number) => string) => Array.from({ length: count }, (_, i) => make(i)).join(' ')
+const round = (n: number) => Math.round(n * 10) / 10
+const paper = 'var(--paper)'
+const orbits = [
+  { radius: 77, x: 69, y: 15, scale: .58 },
+  { radius: 115, x: -98, y: 28, scale: .87 },
+  { radius: 165, x: 84, y: -65, scale: 1.03 },
+]
+---
+<svg class:list={['skill-art', { preview }]} data-engraving={slug} viewBox="0 0 360 238"
+  fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"
+  aria-hidden="true" focusable="false">
+  {slug === 'deliberate' && (
+    <g>
+      <defs>
+        <g id="scale-pan">
+          <ellipse cy="102" rx="59" ry="13" fill={paper} />
+          <path d="M-59 102 Q-43 135 0 135 T59 102 A59 13 0 0 1 -59 102Z" fill={paper} />
+          <path class="etch" d={lines(8, i => `M${-58 + i * 3} ${104 + i * 3} a${58 - i * 3} ${12 - i} 0 0 0 ${116 - i * 6} 0`)} />
+          <path d="M-57 102 0 0 57 102 M0 0 0 115 M0 0 0 89" />
+          <circle r="3.5" fill={paper} />
+          <circle cy="135" r="2.7" />
+        </g>
+      </defs>
+      <g transform="translate(180 52)">
+        <path fill={paper} d="M-45 154a45 11 0 0 0 90 0v7a45 11 0 0 1-90 0Z" />
+        <ellipse cy="154" rx="45" ry="11" fill={paper} />
+        <path d="M-35 153 C-4 142 -8 122 -8 10 H8 C8 122 4 142 35 153 Q0 166 -35 153Z" fill={paper} />
+        <path class="etch" d={lines(11, i => `M${i - 5} 14 Q${i - 5} 139 ${5 * (i - 5)} 154`)} />
+        <path d="M-12 130q12 5 24 0v4q-12 5 -24 0Z M-10 24q10 4 20 0v4q-10 4 -20 0Z" fill={paper} />
+        <g class="balance">
+          <g transform="rotate(-6)">
+            <path fill={paper} d="M-111 0Q-27 1 0-12Q27 1 111 0L111 5Q10 6 0 13Q-10 6-111 5Z" />
+            <path d="M-108 3Q-26 4 0-4Q26 4 108 3 M0 -34L4-10H-4Z" />
+          </g>
+          <use href="#scale-pan" x="-111" y="15" />
+          <use href="#scale-pan" x="111" y="-8" />
+        </g>
+        <circle r="11" fill={paper} />
+        <circle r="8" /><circle r="3" fill="currentColor" />
+      </g>
+    </g>
+  )}
+
+  {slug === 'forge' && (
+    <g>
+      <path d="M9 109 94 88 131 92 89 115Z M9 109Q36 145 94 140L89 115Z" fill={paper} />
+      <path class="etch" d={lines(11, i => `M14 111Q${43 + i} ${113 + i * 2} 89 ${116 + i * 2.3}`)} />
+      <path fill={paper} d="M89 114 133 89 310 107 263 136Z" />
+      <path d="M94 112 262 132 300 109 M125 96 289 114" class="etch" />
+      <path fill={paper} d="M263 136 310 107V134Q202 159 281 185V200L233 228 199 185Z" />
+      <path class="etch" d={lines(12, i => `M${266 + i * 3.5} ${136 - i * 2.1}v${21 + i * .32} M${235 + i * 3.7} ${212 - i * 2.1}v14`)} />
+      <path class="etch" d={lines(14, i => `M${265 + i * 3} ${161 - i * 2}Q${166 + i * 2.5} ${150 + i * .6} ${235 + i * 3.2} ${211 - i * 1.9}`)} />
+      <path fill={paper} d="M89 114 263 136V162Q164 149 233 212V228L93 209V194Q170 153 89 141Z" />
+      <path d="M89 119 263 141 M93 194 233 212 M93 199 233 217 M89 137 263 159" />
+      <path class="etch" d={lines(8, i => `M89 ${121 + i * 2}l174 22`)} />
+      <path class="etch" d={lines(22, i => `M${100 + i * 7} ${142 + i * .85} Q${157 + i * 1.4} ${157 + i * .5} ${105 + i * 5.5} ${195 + i * .7}`)} />
+      <g class="hammer">
+        <g transform="translate(159 59) rotate(-13)">
+          <path fill={paper} d="M0 -6 Q84 1 169 -10 L175 -6V6L169 10 Q101 4 0 7Z" />
+          <path class="etch" d="M0 -3 Q78 3 169 -6 M0 4 Q80 2 169 6 M0 0H171 M167 -8V9" />
+          <path fill={paper} d="M-32 -31 -17 -40H35V-23L27 -13V19L35 27V42L20 51H-32V35L-24 26V-5L-32 -15Z" />
+          <path d="M-32 -31H20L35 -40 M20 -31V-15L12 -5V26L20 35V51 M12 -5 27 -13M20 35 35 27 M-32 -15H20 M-32 35H20" />
+          <path class="etch" d={lines(7, i => `M${21 + 2 * i} ${-30 - i * 1.2} v15l-8 10v31l8 9v15`)} />
+          <path class="etch" d={lines(5, i => `M-31 ${38 + 2.5 * i}h50 M-31 ${-28 + 2.5 * i}h50`)} />
+          <path d="M-19 -4V26M-15 -3V25" class="etch" />
+        </g>
+      </g>
+      <path class="sparks" d="M114 85 97 74 M110 91 79 85 M119 79 106 57 M209 92 230 79 M220 97 254 93 M209 82 218 68" />
+    </g>
+  )}
+
+  {slug === 'notification' && (
+    <g>
+      <path class="waves" d={lines(4, i => `M${62 - i * 9} ${82 - i * 6} q${-26 - i * 4} 45 0 ${88 + i * 12} M${298 + i * 9} ${50 - i * 6} q${26 + i * 4} 45 0 ${88 + i * 12}`)} />
+      <g class="bell">
+        <g transform="translate(177 115) rotate(-14)">
+          <circle cy="-90" r="13" /><circle cy="-90" r="9" />
+          <path fill={paper} d="M-95 64C-35 25 -94 -80 0 -80S35 25 95 64V70H-95Z" />
+          <path class="etch" d={lines(39, i => {
+            const x = Math.sin((i - 19) * Math.PI / 40)
+            return `M0 -80 C${round(x * 94)} -80 ${round(x * 35)} ${round(24 - 16 * (1 - x*x))} ${round(x * 95)} ${round(63 - 19 * (1 - x*x))}`
+          })} />
+          <path fill={paper} d="M-26 -76Q0 -87 26 -76V-71Q0 -82-26-71Z M-66 23 Q0 -4 66 23 L69 29 Q0 1-69 29Z" />
+          <path d="M-95 64 A95 21 0 0 1 95 64V70 A95 21 0 0 1 -95 70Z" fill={paper} />
+          <ellipse rx="95" ry="21" cy="70" fill={paper} />
+          <ellipse rx="89" ry="17" cy="70" />
+          <path class="etch" d={lines(8, i => `M-88 70Q0 ${37 + i * 3} 88 70`)} />
+          <circle cx="-19" cy="81" r="17" fill={paper} />
+          <path class="etch" d={lines(8, i => `M-34 85Q-19 ${110 - i * 2}-4 85`)} />
+        </g>
+      </g>
+    </g>
+  )}
+
+  {slug === 'orchestrate' && (
+    <g transform="translate(180 115)">
+      <defs>
+        <g id="planet">
+          <circle r="20" fill={paper} />
+          <path class="etch" d={lines(12, i => `M-20 0Q0 ${round(40 * Math.sin((i - 4) * Math.PI / 16))} 20 0`)} transform="rotate(-22)" />
+        </g>
+      </defs>
+      <path d="M-46 96a46 11 0 0 0 92 0v7a46 11 0 0 1-92 0Z" fill={paper} />
+      <ellipse cy="96" rx="46" ry="11" fill={paper} />
+      <path d="M-31 96Q-6 88 -6 65V8H6V65Q6 88 31 96Q0 104-31 96Z" fill={paper} />
+      <path class="etch" d={lines(7, i => `M${i-3} 40Q${i-3} 84 ${(i-3)*7} 97`)} />
+      <g transform="rotate(-15)">
+        {orbits.map(({ radius, x, y, scale }) => (
+          <g>
+            <ellipse rx={radius} ry={radius*.46} stroke-width="1.1" />
+            <ellipse rx={radius} ry={radius*.46} cy="4" class="etch" />
+            <path d={`M0 0 L${x} ${y}`} />
+            <use href="#planet" transform={`translate(${x} ${y}) scale(${scale})`} />
+          </g>
+        ))}
+      </g>
+      <g class="globe">
+        <use href="#planet" transform="scale(2.12)" />
+        {[18,32].map(rx => <ellipse rx={rx} ry="42" transform="rotate(-22)" />)}
+      </g>
+      <g transform="rotate(-15)">
+        <path d="M-58 23A77 35.42 0 0 0 58 23 M-58 27A77 35.42 0 0 0 58 27" />
+      </g>
+      <path d="M-20 -45 20 46 M-21 -54 -20 -45 M-25 -51 -15 -55" />
+    </g>
+  )}
+
+  {slug === 'pr-explainer' && (
+    <g>
+      <path d="M10 137 70 31Q147 35 182 76Q240 45 295 61L244 188Q181 165 127 196Q90 149 10 147Z" fill={paper} />
+      {Array.from({length: 8}, (_, i) => (
+        <path fill={paper} transform={`translate(0 ${-i*2})`} stroke-width={i === 7 ? 1.35 : .78}
+          d="M14 140 72 35Q150 40 182 81Q240 50 293 67L242 184Q181 161 127 191Q90 148 14 140Z" />
+      ))}
+      <path d="M127 177 182 67 M132 174 186 66 M121 169 175 63" />
+      <g transform="matrix(1 .26 -.54 1 79 41)">
+        <path class="etch" d={lines(14, i => `M0 ${i*6} q37 -5 ${[76,65,82,80,56,74][i%6]} 7`)} />
+      </g>
+      <path class="etch" d={lines(13, i => `M${190 - 3*i} ${81 + 6*i}q36 -20 78 -11`)} />
+      <g class="lens">
+        <g transform="translate(222 85) rotate(-7)">
+          <path fill={paper} d="M44 40 58 28 118 119Q116 133 100 135Z" />
+          <path class="etch" d={lines(6, i => `M${48 + 2*i} ${42 - i*2}l56 90`)} />
+          <path fill={paper} d="M45 58Q58 54 69 41L64 34Q56 46 40 50Z" />
+          <ellipse rx="72" ry="58" cy="7" fill={paper} />
+          <ellipse rx="72" ry="58" fill={paper} />
+          <ellipse rx="67" ry="53" />
+          <ellipse rx="64" ry="50" />
+          <path class="etch" d="M-51 -17Q-42 -32-24 -36 M-51 -8Q-47 -22-36 -28 M30 34Q46 27 51 15" />
+          <g stroke-width="2">
+            <path d="M-21 -29V28M-21 13Q-21 0 0 0T21 -24V-30" />
+            {[[21,-27],[-21,-27],[-21,28],[-21,13]].map(([cx,cy]) => <circle {cx} {cy} r="5" fill={paper} />)}
+          </g>
+        </g>
+      </g>
+    </g>
+  )}
+</svg>
+
+<style>
+  .skill-art {
+    display: block; width: min(100%, 272px); height: auto;
+    margin: 24px 0 0 -5px; color: #4a4c3e;
+  }
+  .etch { stroke-width: .8; }
+  @media (max-width: 767px) {
+    .skill-art { margin: 0; }
+    .etch { stroke-width: 1.05; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .skill-art:not(.preview), .skill-art.active { --play: running; }
+    .balance, .bell, .hammer, .lens, .globe {
+      animation: settle .95s cubic-bezier(.21,.7,.22,1) var(--play, paused);
+    }
+    .balance { --angle: 7deg; }
+    .bell { transform-origin: 155px 25px; --angle: 16deg; }
+    .hammer { transform-origin: 320px 24px; --angle: 13deg; }
+    .globe { --angle: -28deg; }
+    .lens { animation-name: inspect; }
+    @keyframes settle {
+      from { transform: rotate(var(--angle)); }
+      56% { transform: rotate(calc(var(--angle) * -.18)); }
+      to { transform: rotate(0); }
+    }
+    @keyframes inspect {
+      from { transform: translate(-32px, 20px); }
+      to { transform: translate(0); }
+    }
+  }
+</style>

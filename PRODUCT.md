@@ -8,7 +8,7 @@ Marcos Oliveira is a software engineer in Brazil. This site is his public record
 | --- | --- |
 | About | Biography, current work, BetterVim, and contact details |
 | Projects | Products and libraries with Marcos’s role, a description, and the original project link |
-| Snippets | Short technical notes with code and usage examples |
+| Goodies | Short technical snippets and coding agent skills with examples and source links |
 | Featured | Talks, interviews, podcasts, and articles featuring Marcos |
 | Writing | Longer notes, ordered by publication date |
 

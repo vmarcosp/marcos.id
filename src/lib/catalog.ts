@@ -100,7 +100,7 @@ export const featured = [
   },
 ]
 
-export type CatalogKind = 'projects' | 'featured' | 'snippets' | 'writing'
+export type CatalogKind = 'projects' | 'featured' | 'snippets' | 'writing' | 'goodies' | 'skills'
 
 export interface CatalogEntry {
   name: string

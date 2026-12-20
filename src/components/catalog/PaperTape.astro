@@ -1,0 +1,114 @@
+---
+interface Props {
+  label?: string
+  labels?: string[]
+}
+const { label = '**goodies', labels = [] } = Astro.props
+const range = (count: number) => Array.from({ length: count }, (_, i) => i)
+
+// Each column records one character, with a smaller feed hole between bits 3 and 4.
+function perforations(text: string) {
+  const word = text.padStart(Math.ceil((19 + text.length) / 2)).padEnd(19)
+  return [...word].map((letter, x) => range(8)
+    .filter(bit => letter.charCodeAt(0) & (1 << bit))
+    .map(bit => `M${x * 7 + 5} ${6 + bit * 5 + (bit > 2 ? 5 : 0)}h.01`)
+    .join('')).join('')
+}
+---
+<svg class="paper-tape" viewBox="-5 0 360 238" aria-hidden="true" focusable="false"
+  fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <clipPath id="tape-window"><rect width="137" height="53" /></clipPath>
+  </defs>
+
+  <!-- The exposed end unwinds from the bottom of the roll. -->
+  <path fill="var(--paper)" stroke-width="1.45"
+    d="M112 194 C148 176 156 231 190 214 L343 137.5 L274 115.5 L137 184 C103 201 95 146 59 164 Z" />
+  {range(20).map(i => (
+    <path stroke-width={i === 0 || i === 19 ? 1.1 : .62}
+      transform={`translate(${-i * 53 / 19},${-i * 30 / 19})`}
+      d={`M112 194 C148 176 156 231 190 214 l${i === 0 || i === 19 ? 0 : 5} -2.5`} />
+  ))}
+  <g transform="matrix(1 -.5 1 .566 137 184)">
+    <path stroke-width=".65" d="M0 2 H137 M0 51 H152" />
+    <path stroke-width="1.8" d="M5 21h130" stroke-dasharray=".01 6.99" />
+    <g clip-path="url(#tape-window)">
+      <g class="feed">
+        {[label, ...labels].map((word, index) => (
+          <path data-word={word} stroke-width="3.8" d={perforations(word)} display={index ? 'none' : 'inline'} />
+        ))}
+      </g>
+    </g>
+  </g>
+
+  <!-- A cylindrical roll in oblique projection. -->
+  <g transform="matrix(.8 -.4 0 1 112 121)">
+    <path fill="var(--paper)" stroke-width="1.4" d="M47.39 -55.52 L-18.86 -112.02 A73 73 0 0 0 -113.64 -.98 L-47.39 55.52 Z" />
+    {range(28).map(i => (
+      <path transform={`translate(${-i * 66.25 / 27},${-i * 56.5 / 27})`}
+        stroke-width={i === 27 ? 1.5 : .75} d="M-47.39 55.52 A73 73 0 0 1 47.39 -55.52" />
+    ))}
+    <circle r="73" fill="var(--paper)" stroke-width="1.6" />
+    {range(19).map(i => <circle r={70 - 2.45 * i} stroke-width={i % 4 === 0 ? 1.05 : .65} />)}
+    <circle r="23" stroke-width="1.6" />
+    <g class="hub">
+      {range(7).map(i => (
+        <path transform={`rotate(${i * 360 / 7})`} stroke-width="1.3" d="M0 -23 V-30 M0 -60 V-72" />
+      ))}
+    </g>
+    <circle r="19" stroke-width="1" />
+    <path d="M-17 8 A19 19 0 0 1 16 -10 Q-10 -17 -17 8" fill="currentColor" />
+    <path d="M-17 8 Q-5 -12 16 -10 M-17 8 Q-1 -9 16 -10" stroke-width=".8" />
+  </g>
+</svg>
+
+<script>
+  for (const tape of document.querySelectorAll<SVGSVGElement>('.paper-tape')) {
+    const words = Array.from(tape.querySelectorAll<SVGPathElement>('[data-word]'))
+    const hub = tape.querySelector('.hub')!
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const motion = { duration: 440, easing: 'cubic-bezier(.18,.76,.21,1)' }
+    let current = words[0]
+    let rotation = 0
+    function feed(next: SVGPathElement) {
+      if (next === current) return
+      const previous = current
+      current = next
+      for (const word of words) {
+        word.getAnimations().forEach(animation => animation.cancel())
+        word.style.display = word === current ? 'inline' : 'none'
+      }
+      if (reduced.matches) return
+      previous.style.display = 'inline'
+      const out = previous.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(137px)' }], motion)
+      out.onfinish = () => { if (previous !== current) previous.style.display = 'none' }
+      current.animate([{ transform: 'translateX(-137px)' }, { transform: 'translateX(0)' }], motion)
+      rotation += 34
+      hub.setAttribute('style', `transform: rotate(${rotation}deg)`)
+    }
+
+    const catalog = tape.closest('[data-catalog]')
+    const links = Array.from(catalog?.querySelectorAll<HTMLAnchorElement>('[data-tape]') ?? [])
+    const previews = catalog?.querySelectorAll<SVGSVGElement>('[data-engraving]')
+    function update() {
+      const active = links.find(link => link.matches(':focus-visible')) ?? links.find(link => link.matches(':hover'))
+      previews?.forEach(art => art.classList.toggle('active', art.dataset.engraving === active?.dataset.tape))
+      feed(words.find(word => word.dataset.word === active?.dataset.tape) ?? words[0])
+    }
+    for (const link of links) {
+      for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) link.addEventListener(event, update)
+    }
+  }
+</script>
+
+<style>
+  .paper-tape { display: block; width: min(100%, 272px); height: auto; margin: 24px 0 0 -5px; color: #4a4c3e; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hub { transition: transform 440ms cubic-bezier(.18,.76,.21,1); }
+    .feed { animation: load-tape .75s cubic-bezier(.18,.76,.21,1); }
+    @keyframes load-tape { from { transform: translateX(-137px); } }
+  }
+  @media (max-width: 767px) {
+    .paper-tape { margin: 0; }
+  }
+</style>

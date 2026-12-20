@@ -10,15 +10,15 @@ interface Props {
 }
 const { kind, title, description, entries } = Astro.props
 ---
-<section class="catalog" data-catalog>
+<section class="catalog" data-catalog={kind}>
   <div class="catalog-intro">
     <div>
       <h1>{kind === 'projects' ? <>Build. <i>Ship.</i></> : title}</h1>
       <p>{description}</p>
     </div>
-    <CatalogArt kind={kind} count={entries.length} />
+    <slot name="art"><CatalogArt kind={kind} count={entries.length} /></slot>
   </div>
-  {entries.length > 0 ? (
+  <slot>{entries.length > 0 ? (
     <ol class="entries">
       {entries.map((entry, index) => {
         const external = /^https?:\/\//.test(entry.href)
@@ -36,7 +36,7 @@ const { kind, title, description, entries } = Astro.props
         )
       })}
     </ol>
-  ) : <p class="empty">Nothing here yet.</p>}
+  ) : <p class="empty">Nothing here yet.</p>}</slot>
 </section>
 
 <script>
@@ -64,6 +64,10 @@ const { kind, title, description, entries } = Astro.props
   h1, h2, .label, time { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
   h1 { margin: 0; font-size: 36px; line-height: 1; letter-spacing: -.035em; }
   .catalog-intro p { font: 15px/1.5 'DM Sans', sans-serif; max-width: 265px; color: #5e5b4e; margin: 12px 0; }
+  [data-catalog="goodies"] h1 { font-size: 46px; }
+  @media (min-width: 768px) and (min-height: 450px) {
+    [data-catalog="goodies"] .catalog-intro { position: sticky; top: 32px; }
+  }
   .entries { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
   li { border-bottom: 1px solid var(--rule); }
   .entries a { display: block; color: inherit; text-decoration: none; padding: 10px 2px; }
@@ -76,6 +80,8 @@ const { kind, title, description, entries } = Astro.props
   @media (max-width: 767px) {
     .catalog { display: block; padding: 28px var(--gutter, 23px) 32px; }
     .catalog-intro { display: grid; grid-template-columns: 1fr minmax(74px, 25%); align-items: center; gap: 12px; margin-bottom: 20px; }
+    [data-catalog="goodies"] .catalog-intro { grid-template-columns: minmax(0, 1fr) minmax(90px, 32%); }
+    [data-catalog="goodies"] h1 { font-size: 36px; }
     h1 { font-size: 32px; }
     .catalog-intro p { margin-bottom: 0; }
   }

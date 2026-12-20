@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../../../layouts/Layout.astro'
+import Catalog from '../../../components/catalog/Catalog.astro'
+import JsonLd from '../../../components/catalog/JsonLd.astro'
+import PaperTape from '../../../components/catalog/PaperTape.astro'
+import SkillArt from '../../../components/catalog/SkillArt.astro'
+import { itemList } from '../../../lib/catalog'
+import { skills } from '../../../lib/skills'
+
+const description = 'Shell snippets I keep around and skills I use with coding agents.'
+const snippets = await getCollection('snippets')
+const groups = [
+  {
+    id: 'snippets',
+    title: 'Snippets',
+    entries: snippets.sort((a, b) => a.data.order - b.data.order).map(({ id, data }) => ({
+      slug: id,
+      name: data.name,
+      description: data.description,
+      label: data.category,
+      date: data.date,
+      href: `/studio/snippets/${id}`,
+    })),
+  },
+  {
+    id: 'skills',
+    title: 'Skills',
+    entries: skills.map(({ slug, name, description, command }) => ({
+      slug, name, description, label: command, href: `/studio/goodies/skills/${slug}`,
+    })),
+  },
+]
+const entries = groups.flatMap(group => group.entries)
+---
+<Layout title="Goodies — Marcos Oliveira" {description}>
+  <JsonLd data={itemList(entries, Astro.site!, 'goodies', 'Goodies')} />
+  <Catalog kind="goodies" title="Goodies." {description} {entries}>
+    <div class="art" slot="art">
+      <PaperTape labels={snippets.map(item => item.id)} />
+      {skills.map(skill => <SkillArt slug={skill.slug} preview />)}
+    </div>
+    <div class="groups">
+      {groups.map(group => (
+        <section id={group.id} aria-labelledby={`${group.id}-title`}>
+          <h2 id={`${group.id}-title`}>{group.title}<sup>{group.entries.length}</sup></h2>
+          <ol>
+            {group.entries.map(entry => (
+              <li>
+                <a href={entry.href} data-tape={entry.slug}>
+                  <div class="line">
+                    <h3>{entry.name}</h3>
+                    <span class="leader" aria-hidden="true"></span>
+                    {group.id === 'skills' ? <code>{entry.label}</code> : <i>{entry.label}</i>}
+                  </div>
+                  <p>{entry.description}</p>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </Catalog>
+</Layout>
+
+<style>
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    src: url('/fonts/ibm-plex-mono.woff2') format('woff2');
+    font-display: swap;
+  }
+  .art { display: grid; pointer-events: none; }
+  .art :global(svg) { grid-area: 1 / 1; }
+  .art :global(.skill-art:not(.active)), .art:has(:global(.skill-art.active)) :global(.paper-tape) { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .art :global(svg) { transition: opacity .18s ease-out; }
+  }
+  .groups { min-width: 0; }
+  section { scroll-margin-top: 24px; }
+  section + section { margin-top: 32px; }
+  h2 { font: italic 32px/1 var(--font-serif); letter-spacing: -.035em; margin-bottom: 12px; }
+  sup { top: -.92em; margin-left: 6px; font: 12px/1 var(--font-sans); color: #656454; }
+  ol { border-top: 1px solid #969382; }
+  li { border-bottom: 1px solid var(--rule); }
+  a { display: block; padding: 13px 0; }
+  .line { display: flex; align-items: baseline; gap: 10px; }
+  h3 { font: 24px/1.05 var(--font-serif); letter-spacing: -.025em; overflow-wrap: anywhere; }
+  .leader {
+    flex: 1;
+    height: 2px;
+    background: radial-gradient(circle, #938d7e 1px, transparent 1.2px) left center / 7px 2px repeat-x;
+  }
+  i { font: italic 18px/1 var(--font-serif); }
+  code { font: 13px/1.3 'IBM Plex Mono', monospace; color: #555849; overflow-wrap: anywhere; }
+  p { font: 14px/1.45 var(--font-sans); color: #58584d; margin-top: 5px; }
+  a:is(:hover, :focus-visible, :active) h3 { font-style: italic; }
+  a:is(:hover, :focus-visible, :active) .leader { background-image: radial-gradient(circle, currentColor 1px, transparent 1.2px); }
+  @media (max-width: 767px) {
+    section + section { margin-top: 26px; }
+    h2 { font-size: 29px; }
+    h3 { font-size: 23px; }
+    code { font-size: 12px; }
+  }
+</style>

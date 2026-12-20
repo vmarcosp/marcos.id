@@ -13,7 +13,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/'
 const canonical = new URL(path, Astro.site)
 const image = new URL('/og.jpg', Astro.site)
 const sections = [
-  ['About', '/'], ['Projects', '/projects'], ['Snippets', '/studio/snippets'],
+  ['About', '/'], ['Projects', '/projects'], ['Goodies', '/studio/goodies'],
   ['Featured', '/featured'],
 ]
 ---
@@ -48,7 +48,7 @@ const sections = [
       <a class="brand" href="/" aria-label="Marcos Oliveira, home">**</a>
       <nav class="site-nav flex items-center" aria-label="Site menu">
         {sections.map(([label, href]) => (
-          <a href={href} aria-current={path === href ? 'page' : path.startsWith(href + '/') ? 'location' : undefined}>{label}</a>
+          <a href={href} aria-current={path === href ? 'page' : (path.startsWith(href + '/') || (href === '/studio/goodies' && path.startsWith('/studio/snippets'))) ? 'location' : undefined}>{label}</a>
         ))}
       </nav>
     </header>
