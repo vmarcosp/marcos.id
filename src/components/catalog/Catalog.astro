@@ -19,7 +19,7 @@ const { kind, title, description, entries } = Astro.props
     <slot name="art"><CatalogArt kind={kind} count={entries.length} /></slot>
   </div>
   <slot>{entries.length > 0 ? (
-    <ol class="entries">
+    <ol class="entries" role="list">
       {entries.map((entry, index) => {
         const external = /^https?:\/\//.test(entry.href)
         return (
@@ -40,19 +40,18 @@ const { kind, title, description, entries } = Astro.props
 </section>
 
 <script>
+  import { bindPreview } from './preview'
+
   for (const catalog of document.querySelectorAll('[data-catalog]')) {
-    const art = catalog.querySelector('svg')
-    const items = Array.from(catalog.querySelectorAll<HTMLAnchorElement>('a[data-index]'))
-    const highlight = () => {
-      const active = items.find(item => item.matches(':focus-visible')) ?? items.find(item => item.matches(':hover'))
-      art?.classList.toggle('active', Boolean(active))
-      art?.querySelectorAll('[data-entry]').forEach(layer => {
-        layer.classList.toggle('active', layer.getAttribute('data-entry') === active?.dataset.index)
-      })
-    }
-    for (const item of items) {
-      for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) item.addEventListener(event, highlight)
-    }
+    const layers = catalog.querySelectorAll<SVGGElement>('[data-entry]')
+    if (!layers.length) continue
+    const byIndex = new Map([...layers].map(layer => [layer.dataset.entry, layer]))
+    let active: SVGGElement | undefined
+    bindPreview(catalog.querySelectorAll<HTMLAnchorElement>('a[data-index]'), link => {
+      active?.classList.remove('active')
+      active = byIndex.get(link?.dataset.index)
+      active?.classList.add('active')
+    })
   }
 </script>
 
@@ -73,10 +72,14 @@ const { kind, title, description, entries } = Astro.props
   .entries a { display: block; color: inherit; text-decoration: none; padding: 10px 2px; }
   .entry { display: flex; align-items: baseline; gap: 10px; }
   h2 { font-size: 23px; line-height: 1.05; letter-spacing: -.025em; margin: 0; }
+  .entry h2, .entries p { overflow-wrap: anywhere; }
   .leader { flex: 1; min-width: 12px; height: 2px; background: radial-gradient(circle, #938d7e 1px, transparent 1.2px) left center / 7px 2px repeat-x; }
-  .label, time { font-size: 17px; font-style: italic; white-space: nowrap; }
+  .label, time { font-size: 17px; font-style: italic; max-width: 45%; overflow-wrap: anywhere; text-align: right; }
   .entries p, .empty { font: 14px/1.45 'DM Sans', sans-serif; margin: 4px 0 0; color: #58584d; }
-  .entries a:is(:hover, :focus-visible) h2 { font-style: italic; }
+  .entries a:is(:active, :focus-visible) h2 { font-style: italic; }
+  @media (hover: hover) {
+    .entries a:hover h2 { font-style: italic; }
+  }
   @media (max-width: 767px) {
     .catalog { display: block; padding: 28px var(--gutter, 23px) 32px; }
     .catalog-intro { display: grid; grid-template-columns: 1fr minmax(74px, 25%); align-items: center; gap: 12px; margin-bottom: 20px; }

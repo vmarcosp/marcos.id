@@ -11,7 +11,7 @@ const { source } = Astro.props
 const { title, description, category } = source.data
 const { Content } = await render(source)
 ---
-<Layout title={`${title} — Marcos Oliveira`} {description} type="article">
+<Layout title={`${title} — Marcos Oliveira`} {description} type="article" published={source.data.date}>
   <Reading kind="snippets" {title}>
     <p class="meta" slot="meta">{category}</p>
     <Content />
@@ -45,6 +45,7 @@ const { Content } = await render(source)
   }
 
   let audio: AudioContext | undefined
+  let clickBuffer: AudioBuffer | undefined
   function unlockSound() {
     try {
       audio ??= new AudioContext()
@@ -54,19 +55,24 @@ const { Content } = await render(source)
     }
   }
 
-  function paperClick() {
-    if (audio?.state !== 'running') return
+  function createClickBuffer(context: AudioContext) {
     const duration = .09
-    const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * duration), audio.sampleRate)
+    const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate)
     const samples = buffer.getChannelData(0)
     for (let i = 0; i < samples.length; i++) {
-      const t = i / audio.sampleRate
+      const t = i / context.sampleRate
       const echo = Math.max(0, t - .035)
       const envelope = Math.exp(-120 * t) + (t > .035 ? .55 * Math.exp(-140 * echo) : 0)
       samples[i] = (Math.random() * 2 - 1) * envelope * .13
     }
+    return buffer
+  }
+
+  function paperClick() {
+    if (audio?.state !== 'running') return
     const source = audio.createBufferSource()
-    source.buffer = buffer
+    clickBuffer ??= createClickBuffer(audio)
+    source.buffer = clickBuffer
     const filter = audio.createBiquadFilter()
     filter.type = 'bandpass'
     filter.frequency.value = 1900
@@ -113,15 +119,17 @@ const { Content } = await render(source)
 </script>
 
 <style is:global>
-  .snippet-block { position: relative; margin: 16px 0 24px; }
+  .snippet-block {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: start; margin: 16px 0 24px; background: #e8e4d6;
+  }
   .snippet-block > button {
-    position: absolute; inset: 2px 2px auto auto;
-    display: grid; place-items: center; width: 40px; height: 40px;
+    position: relative; display: grid; place-items: center; width: 44px; height: 44px;
     color: #575746; background: #e8e4d6; border-radius: 50%;
   }
   .snippet-block button svg { width: 18px; height: 18px; }
   .snippet-block button:hover { color: var(--ink); }
-  .prose .snippet-block > pre { margin: 0; padding-right: 44px; }
+  .prose .snippet-block > pre { margin: 0; }
   .snippet-block .check-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; }
   .snippet-block .error-stroke { opacity: 0; }
   .snippet-block [data-state] :is(.back-sheet,.front-sheet) { opacity: 0; }

@@ -63,6 +63,8 @@ function perforations(text: string) {
 </svg>
 
 <script>
+  import { bindPreview } from './preview'
+
   for (const tape of document.querySelectorAll<SVGSVGElement>('.paper-tape')) {
     const words = Array.from(tape.querySelectorAll<SVGPathElement>('[data-word]'))
     const hub = tape.querySelector('.hub')!
@@ -88,16 +90,12 @@ function perforations(text: string) {
     }
 
     const catalog = tape.closest('[data-catalog]')
-    const links = Array.from(catalog?.querySelectorAll<HTMLAnchorElement>('[data-tape]') ?? [])
-    const previews = catalog?.querySelectorAll<SVGSVGElement>('[data-engraving]')
-    function update() {
-      const active = links.find(link => link.matches(':focus-visible')) ?? links.find(link => link.matches(':hover'))
-      previews?.forEach(art => art.classList.toggle('active', art.dataset.engraving === active?.dataset.tape))
-      feed(words.find(word => word.dataset.word === active?.dataset.tape) ?? words[0])
-    }
-    for (const link of links) {
-      for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) link.addEventListener(event, update)
-    }
+    if (!catalog) continue
+    const previews = catalog.querySelectorAll<SVGSVGElement>('[data-engraving]')
+    bindPreview(catalog.querySelectorAll<HTMLAnchorElement>('[data-tape]'), link => {
+      previews.forEach(art => art.classList.toggle('active', art.dataset.engraving === link?.dataset.tape))
+      feed(words.find(word => word.dataset.word === link?.dataset.tape) ?? words[0])
+    })
   }
 </script>
 

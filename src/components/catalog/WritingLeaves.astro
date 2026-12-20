@@ -1,7 +1,7 @@
 ---
 const ribs = Array.from({ length: 16 }, (_, i) => i / 15)
 ---
-<button class="press" type="button" aria-label="Release a flight of pages">
+<button disabled class="press" type="button" aria-label="Release a flight of pages">
   <svg viewBox="0 0 300 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
     <defs>
       <g id="writing-sheet">
@@ -20,42 +20,42 @@ const ribs = Array.from({ length: 16 }, (_, i) => i / 15)
     const sheets = [...press.querySelectorAll<SVGGElement>('.loose')]
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let next = 0
-    let timer: number | undefined
-    let remaining = 0
-    let hover = false
-    let focus = false
 
-    function release() {
-      if (document.hidden || reduced.matches || !(hover || focus || remaining)) return
+    function release(delay = 0) {
+      if (document.hidden || reduced.matches) return
       const sheet = sheets[next % sheets.length]
       const drift = [39, 55, 28, 45][next++ % sheets.length]
+      sheet.getAnimations().forEach(animation => animation.cancel())
       sheet.animate([
         { opacity: 1, transform: 'translate(0, 0) rotate(0deg)' },
         { opacity: 1, offset: .36, transform: 'translate(3px, -26px) rotate(-12deg) scaleY(.76)' },
         { opacity: .85, offset: .68, transform: `translate(${drift/2}px, -58px) rotate(4deg) scale(.88,.63)` },
         { opacity: 0, transform: `translate(${drift}px, -93px) rotate(14deg) scale(.69,.42)` },
-      ], { duration: 1680, easing: 'ease-in-out' })
-      remaining = Math.max(0, remaining - 1)
-      timer = window.setTimeout(() => { timer = undefined; release() }, 480)
+      ], { duration: 1680, delay, easing: 'ease-in-out' })
     }
-    const start = () => { if (timer === undefined) release() }
     const targets = [press, ...document.querySelectorAll<HTMLElement>('[data-catalog] .entries a')]
     for (const target of targets) {
-      target.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') { hover = true; start() } })
-      target.addEventListener('pointerleave', () => { hover = false })
-      target.addEventListener('focus', () => { focus = target.matches(':focus-visible'); start() })
-      target.addEventListener('blur', () => { focus = false })
+      target.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'touch') release()
+      })
+      target.addEventListener('focus', () => {
+        if (target.matches(':focus-visible')) release()
+      })
     }
-    press.addEventListener('click', () => { remaining = 3; start() })
+    press.addEventListener('click', () => {
+      for (const delay of [0, 480, 960]) release(delay)
+    })
+    press.disabled = reduced.matches
     reduced.addEventListener('change', () => {
+      press.disabled = reduced.matches
       if (reduced.matches) sheets.forEach(sheet => sheet.getAnimations().forEach(animation => animation.cancel()))
-      else start()
     })
   }
 </script>
 
 <style>
   .press { display: block; width: min(100%, 215px); color: #575746; }
+  .press:disabled { cursor: default; }
   svg { width: 100%; height: auto; }
   .loose { opacity: 0; transform-origin: 136px 130px; }
   @media (prefers-reduced-motion: reduce) {

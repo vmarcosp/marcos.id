@@ -20,14 +20,14 @@ const groups = [
       description: data.description,
       label: data.category,
       date: data.date,
-      href: `/studio/snippets/${id}`,
+      href: `/studio/snippets/${id}/`,
     })),
   },
   {
     id: 'skills',
     title: 'Skills',
     entries: skills.map(({ slug, name, description, command }) => ({
-      slug, name, description, label: command, href: `/studio/goodies/skills/${slug}`,
+      slug, name, description, label: command, href: `/studio/goodies/skills/${slug}/`,
     })),
   },
 ]
@@ -43,8 +43,8 @@ const entries = groups.flatMap(group => group.entries)
     <div class="groups">
       {groups.map(group => (
         <section id={group.id} aria-labelledby={`${group.id}-title`}>
-          <h2 id={`${group.id}-title`}>{group.title}<sup>{group.entries.length}</sup></h2>
-          <ol>
+          <h2 id={`${group.id}-title`}>{group.title}<sup><span class="sr-only">, </span>{group.entries.length}</sup></h2>
+          <ol role="list">
             {group.entries.map(entry => (
               <li>
                 <a href={entry.href} data-tape={entry.slug}>

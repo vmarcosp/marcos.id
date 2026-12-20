@@ -121,10 +121,10 @@ export function itemList(entries: CatalogEntry[], site: URL, kind: CatalogKind, 
       item: {
         '@type': 'CreativeWork',
         name: entry.name,
-        description: kind === 'featured' ? entry.name : entry.description,
-        author: { '@type': 'Person', name: 'Marcos Oliveira' },
+        description: entry.description,
+        author: kind === 'goodies' ? { '@type': 'Person', name: 'Marcos Oliveira', url: site.href } : undefined,
         url: new URL(entry.href, site).href,
-        dateCreated: kind === 'snippets' ? entry.date : undefined,
+        dateCreated: entry.date,
       },
     })),
   }

@@ -1,5 +1,6 @@
 ---
 import '../styles/base.css'
+import JsonLd from '../components/catalog/JsonLd.astro'
 
 interface Props {
   title: string
@@ -7,14 +8,21 @@ interface Props {
   home?: boolean
   type?: 'website' | 'article'
   noindex?: boolean
+  published?: string
 }
-const { title, description, home = false, type = 'website', noindex = false } = Astro.props
-const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const { title, description, home = false, type = 'website', noindex = false, published } = Astro.props
+const path = Astro.url.pathname.replace(/\/?$/, '/')
 const canonical = new URL(path, Astro.site)
 const image = new URL('/og.jpg', Astro.site)
+const imageAlt = 'Marcos Oliveira beside two floating forms woven from light'
+function currentSection(href: string) {
+  if (path === href) return 'page'
+  if (href !== '/' && path.startsWith(href)) return 'location'
+  if (href === '/studio/goodies/' && path.startsWith('/studio/snippets/')) return 'location'
+}
 const sections = [
-  ['About', '/'], ['Projects', '/projects'], ['Goodies', '/studio/goodies'],
-  ['Featured', '/featured'],
+  ['About', '/'], ['Projects', '/projects/'], ['Goodies', '/studio/goodies/'],
+  ['Featured', '/featured/'],
 ]
 ---
 <!doctype html>
@@ -27,9 +35,12 @@ const sections = [
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <meta name="author" content="Marcos Oliveira" />
     <link rel="preload" href="/fonts/instrument-regular.woff2" as="font" type="font/woff2" crossorigin />
+    {home && <link rel="preload" href="/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin />}
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={home ? 'Brazilian software engineer' : description} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Marcos Oliveira" />
     <meta property="og:url" content={canonical} />
@@ -40,6 +51,20 @@ const sections = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <meta name="twitter:creator" content="@vmaarcosp" />
+    {published && <meta property="article:published_time" content={published} />}
+    {type === 'article' && !noindex && <JsonLd data={{
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: title.split(' — Marcos Oliveira')[0],
+      description,
+      url: canonical.href,
+      image: image.href,
+      datePublished: published,
+      author: { '@type': 'Person', name: 'Marcos Oliveira', url: Astro.site!.href },
+    }} />}
     <slot name="head" />
   </head>
   <body>
@@ -48,7 +73,7 @@ const sections = [
       <a class="brand" href="/" aria-label="Marcos Oliveira, home">**</a>
       <nav class="site-nav flex items-center" aria-label="Site menu">
         {sections.map(([label, href]) => (
-          <a href={href} aria-current={path === href ? 'page' : (path.startsWith(href + '/') || (href === '/studio/goodies' && path.startsWith('/studio/snippets'))) ? 'location' : undefined}>{label}</a>
+          <a href={href} aria-current={currentSection(href)}>{label}</a>
         ))}
       </nav>
     </header>

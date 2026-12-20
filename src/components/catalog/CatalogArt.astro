@@ -10,18 +10,20 @@ const { kind, count = 1 } = Astro.props
 const indices = (length: number) => Array.from({ length }, (_, index) => index)
 ---
 {kind === 'writing' ? <WritingLeaves /> : <svg class:list={['catalog-art', kind]} viewBox="0 0 300 200" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
-  {kind === 'projects' && indices(count).reverse().map(index => {
-    const y = 22 + index * 11
-    return (
-      <g data-entry={index}>
-        <path d={`M141 ${y} q63 42 119 38 l-108 37 q-56 4 -119 -38 Z`} fill="var(--paper)" stroke-width=".7" />
+  {kind === 'projects' && <>
+    <defs>
+      <g id="project-sheet">
+        <path d="M141 22 q63 42 119 38 l-108 37 q-56 4 -119 -38 Z" fill="var(--paper)" stroke-width=".7" />
         {indices(27).map(line => {
           const t = line / 26
-          return <path d={`M${141 - t * 108} ${y + 37 * t} q63 42 119 38`} stroke-width={line % 26 === 0 ? 1 : .55} />
+          return <path d={`M${(141 - t * 108).toFixed(3)} ${(22 + 37 * t).toFixed(3)} q63 42 119 38`} stroke-width={line % 26 === 0 ? 1 : .55} />
         })}
       </g>
-    )
-  })}
+    </defs>
+    {indices(count).reverse().map(index => (
+      <g data-entry={index}><use href="#project-sheet" y={index * 11} /></g>
+    ))}
+  </>}
   {kind === 'featured' && indices(7).map(index => {
     const x = 41 + index * 32
     const y = 124 - index * 7

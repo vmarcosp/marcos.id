@@ -47,13 +47,14 @@ button { cursor: pointer; }
 .site-header.home { background: var(--ink); color: var(--paper); }
 .brand { font: 64px/.8 var(--font-serif); padding-top: 14px; letter-spacing: -.09em; }
 .site-nav { column-gap: clamp(14px, 2.4vw, 40px); }
-.site-nav a { font: 18px/1.4 var(--font-serif); padding-block: 9px; }
+.site-nav a { display: inline-flex; align-items: center; min-height: 44px; font: 18px/1.4 var(--font-serif); padding-block: 9px; }
 .site-nav a:is(:hover,[aria-current]),.site-footer a:hover { text-decoration: underline; }
 .site-footer { padding-block: 28px; border-top: 1px solid var(--rule); }
-.site-footer .email { font: clamp(22px, 2.3vw, 30px)/1.1 var(--font-serif); }
+.site-footer .email { overflow-wrap: anywhere; font: clamp(22px, 2.3vw, 30px)/1.1 var(--font-serif); }
 .site-footer .email svg { display: inline-block; width: .65em; height: .65em; vertical-align: .04em; }
 .site-footer.home .email { font-size: clamp(26px, 4vw, 56px); }
-.site-footer .meta { margin-top: 18px; font-size: 14px; }
+.site-footer .meta { margin-top: 8px; font-size: 14px; }
+.site-footer .meta a { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
 .site-footer a { text-decoration: underline; }
 .skip { position: absolute; z-index: 4; left: 12px; top: 12px; padding: 8px 14px; background: var(--paper); color: var(--ink); }
 .skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }

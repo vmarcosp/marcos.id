@@ -14,11 +14,11 @@ function sampleForm(count: number, layer: number) {
 }
 
 function mountLight(canvas: HTMLCanvasElement, controls: HTMLElement) {
-  const ctx = canvas.getContext('2d')
+  let ctx: CanvasRenderingContext2D | null = null
   const pause = controls.querySelector<HTMLButtonElement>('.motion')
   const shift = controls.querySelector<HTMLButtonElement>('.shift')
   const study = canvas.parentElement
-  if (!ctx || !pause || !shift || !study) return
+  if (!pause || !shift || !study) return
 
   const compact = window.matchMedia('(max-width: 650px), (hover: none) and (pointer: coarse)')
   let interactive = false
@@ -34,6 +34,7 @@ function mountLight(canvas: HTMLCanvasElement, controls: HTMLElement) {
   let forms: ReturnType<typeof sampleForm>[] | undefined
   let running = !motionPreference.matches, visible = false
   let width = 0, height = 0, frame = 0, last = 0, time = 0
+  let needsResize = true
   let mouseX = .6, mouseY = .45, viewX = .6, viewY = .45
   let hovering = false, lastMove = 0, brushVX = 0, brushVY = 0
   let flash = 0, light = 0, targetLight = 0
@@ -52,6 +53,11 @@ function mountLight(canvas: HTMLCanvasElement, controls: HTMLElement) {
 
   const render = (now: number) => {
     frame = 0
+    ctx ??= canvas.getContext('2d')
+    if (!ctx) {
+      controls.hidden = true
+      return
+    }
     // Leave alternate frames for scroll and other browser work on 60 Hz displays.
     if (running && last && now - last < 1000 / (compact.matches ? 24 : 30) - 1) {
       schedule()
@@ -66,6 +72,12 @@ function mountLight(canvas: HTMLCanvasElement, controls: HTMLElement) {
     light += (targetLight - light) * ease
     flash *= Math.exp(-dt * 1.9)
 
+    if (needsResize) {
+      const density = Math.min(window.devicePixelRatio, compact.matches ? 1.15 : 1.6)
+      canvas.width = Math.round(width * density)
+      canvas.height = Math.round(height * density)
+      needsResize = false
+    }
     ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0)
     ctx.clearRect(0, 0, width, height)
     const mobile = width <= 650
@@ -78,7 +90,7 @@ function mountLight(canvas: HTMLCanvasElement, controls: HTMLElement) {
     forms ??= compact.matches
       ? [sampleForm(1400, 0), sampleForm(480, 1)]
       : [sampleForm(4200, 0), sampleForm(1400, 1)]
-    forms.forEach((points, layer) => {
+    for (const [layer, points] of forms.entries()) {
       const scale = Math.min(width * (mobile ? .235 : .16), height * .38) * (layer ? .43 : 1)
       const ox = width * (mobile ? (layer ? .18 : .62) : (layer ? .46 : .72))
       const oy = height * (mobile ? (layer ? .36 : .30) : (layer ? .40 : .46))
@@ -130,11 +142,11 @@ function mountLight(canvas: HTMLCanvasElement, controls: HTMLElement) {
       }
       ctx.lineWidth = Math.max(.9, scale * .009)
       ctx.lineCap = 'round'
-      paths.forEach((path, i) => {
+      for (const [i, path] of paths.entries()) {
         ctx.strokeStyle = palette[i]
         ctx.stroke(path)
-      })
-    })
+      }
+    }
     if (!study.hasAttribute('data-painted')) study.setAttribute('data-painted', '')
     if (running) schedule()
   }
@@ -184,20 +196,21 @@ function mountLight(canvas: HTMLCanvasElement, controls: HTMLElement) {
     hovering = true
     lastMove = now
   })
-  canvas.addEventListener('pointerleave', () => {
+  function releaseBrush() {
     hovering = false
+    brushVX = brushVY = 0
     if (running) {
       mouseX = .6
       mouseY = .45
     }
-  })
+  }
+  canvas.addEventListener('pointerleave', releaseBrush)
+  canvas.addEventListener('pointercancel', releaseBrush)
 
   new ResizeObserver(([entry]) => {
     width = entry.contentRect.width
     height = entry.contentRect.height
-    const density = Math.min(window.devicePixelRatio, compact.matches ? 1.15 : 1.6)
-    canvas.width = Math.round(width * density)
-    canvas.height = Math.round(height * density)
+    needsResize = true
     if (running || forms) schedule()
   }).observe(canvas)
   new IntersectionObserver(([entry]) => {
@@ -216,7 +229,9 @@ function mountLight(canvas: HTMLCanvasElement, controls: HTMLElement) {
     forms = undefined
     interactive = false
     study.removeAttribute('data-painted')
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    // Release the animation surface while the static posters are visible.
+    canvas.width = canvas.height = 0
+    needsResize = true
     updatePosters()
     if (running) schedule()
   })
