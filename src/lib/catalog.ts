@@ -1,5 +1,11 @@
 export const projects = [
   {
+    name: "Scena",
+    description: "An open-source tool for creating and reviewing HTML artifacts with coding agents.",
+    label: "Creator",
+    href: "https://scena.marcos.id",
+  },
+  {
     name: "yugen.nvim",
     description: "An elegant and minimalist dark theme for Neovim.",
     label: "Creator",
