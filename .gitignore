@@ -11,3 +11,4 @@ dist/
 # Local visual studies from the design sessions.
 /design/logo/
 /.writing-preview/
+/handoff.md
