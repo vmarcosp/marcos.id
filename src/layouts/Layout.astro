@@ -31,7 +31,16 @@ const sections = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {import.meta.env.PROD && !noindex && (
-      <script is:inline async src="/count.js" data-goatcounter="https://analytics.marcos.id/count"></script>
+      <script
+        is:inline
+        defer
+        src="/umami.js"
+        data-website-id="4285b458-e1ea-45dc-b6b6-9d185a43e707"
+        data-host-url="https://analytics.marcos.id"
+        data-domains="marcos.id"
+        data-exclude-search="true"
+        data-exclude-hash="true"
+      ></script>
     )}
     <meta name="theme-color" content={home ? '#20241f' : '#f1eddf'} />
     <title>{title}</title>
