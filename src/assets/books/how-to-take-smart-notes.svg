@@ -1,0 +1,53 @@
+<svg aria-hidden="true" viewBox="0 0 432 624" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" font-family="IBM Plex Mono, monospace">
+  <rect width="432" height="624" fill="#f8f2df"/>
+  <text x="216" y="85" text-anchor="middle" font-size="47" letter-spacing="3" fill="#193555" stroke="#193555" stroke-width="1.7">HOW TO TAKE</text>
+  <text x="216" y="188" text-anchor="middle" font-size="104" letter-spacing="7" fill="#286694" stroke="#286694" stroke-width="3.4">SMART</text>
+  <text x="216" y="283" text-anchor="middle" font-size="104" letter-spacing="7" fill="#286694" stroke="#286694" stroke-width="3.4">NOTES</text>
+  <text x="216" y="579" text-anchor="middle" font-size="36" letter-spacing="4" fill="#193555" stroke="#193555" stroke-width="1.5">SÖNKE AHRENS</text>
+  <g font-size="10" fill="#286694" stroke="#286694" stroke-width="1.23">
+    <text x="108" y="413">--</text>
+    <text x="84" y="422">----      --------   ----</text>
+    <text x="78" y="431">-    --                    -----</text>
+    <text x="90" y="440">---      -------   -----      ------</text>
+    <text x="114" y="449">-                   -----       ------</text>
+    <text x="90" y="458">----     ------    ----       -----       --</text>
+    <text x="114" y="467">-                   -----       -----</text>
+    <text x="96" y="476">-                   --       --          -</text>
+    <text x="252" y="485">--</text>
+  </g>
+  <g font-size="10" fill="#c04326" stroke="#c04326" stroke-width="1.23">
+    <text x="84" y="386">MM        #MMMM        M</text>
+    <text x="60" y="395">#MMMM#M  =    MMMMM       #MM###M</text>
+    <text x="66" y="404">#MM#====  ===========  == M##MM</text>
+    <text x="72" y="413">====                    ======</text>
+    <text x="60" y="422">==                              ======</text>
+    <text x="288" y="431">======</text>
+    <text x="324" y="440">====</text>
+  </g>
+  <g font-size="10" fill="#193555" stroke="#193555" stroke-width="1.23">
+    <text x="198" y="323">##</text>
+    <text x="174" y="332">#### ##</text>
+    <text x="150" y="341">####      #</text>
+    <text x="132" y="350">####         ##</text>
+    <text x="108" y="359">####              ##</text>
+    <text x="84" y="368">####  ###############################</text>
+    <text x="60" y="377">####      #             #  ######       #</text>
+    <text x="42" y="386">####         #            ##        ###### #</text>
+    <text x="42" y="395">#            #            #               ######</text>
+    <text x="42" y="404">##           #           ##                     ######</text>
+    <text x="48" y="413">#           #           ##                           ###</text>
+    <text x="48" y="422">##          #           #                             ##</text>
+    <text x="54" y="431">##         #          ##                             #</text>
+    <text x="60" y="440">#         #          #                             ##</text>
+    <text x="60" y="449">##        #          #                             #</text>
+    <text x="66" y="458">#        #         ##                             #</text>
+    <text x="66" y="467">##       #         #                             ##</text>
+    <text x="72" y="476">##      #        ##                             #</text>
+    <text x="78" y="485">#      #        ###                           ##</text>
+    <text x="78" y="494">## ######################                     ##</text>
+    <text x="84" y="503">##                      ######               #</text>
+    <text x="264" y="512">######        ##</text>
+    <text x="300" y="521">######  #</text>
+    <text x="336" y="530">###</text>
+  </g>
+</svg>

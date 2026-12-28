@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets'
 import Layout from '../layouts/Layout.astro'
 import largeLight from '../assets/light-large.webp'
 import smallLight from '../assets/light-small.webp'
+import { currentlyReading } from '../lib/books'
 
 const [largePreview, smallPreview] = await Promise.all([
   getImage({ src: largeLight, width: 320, format: 'webp', quality: 88 }),
@@ -60,6 +61,22 @@ const ribs = Array.from({ length: 31 }, (_, index) => (index / 30) * 2 - 1)
         <p>I’ve spent the past 12 years building products and the tools behind them, mostly with JavaScript, React and ReScript. At <a href="https://vtex.com">VTEX</a>, I’m working on building and maintaining its storefront framework and Checkout.</p>
         <p>Although I’m a front-end specialist, my focus now is AI engineering. I’m building AI into <a href="https://developers.vtex.com/docs/guides/faststore">FastStore</a> and working on how AI interacts with it. I am also very interested in reading, the arts, gaming and productivity stuff.</p>
         <p>Outside work, I used to maintain <a href="/projects/">ReScript libraries</a> and have helped organize the community and teach courses. I also turned <a href="https://bettervim.com">my Vim config</a> into a product. People actually buy it, which still surprises me.</p>
+        <aside id="current-book" aria-label="Currently reading">
+          <div class="now">
+            <span class="label">Currently reading</span>
+            <span class="entry">
+              <a class="title" href={currentlyReading.href} target="_blank" rel="noopener" lang={currentlyReading.lang}>{currentlyReading.title}</a>
+              <span class="by">by {currentlyReading.author}</span>
+            </span>
+          </div>
+          <span class="leader" aria-hidden="true"></span>
+          <a class="shelf" href="/books/">
+            Books
+            <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="1.2" aria-hidden="true">
+              <path d="M1 8h13m-5-5 5 5-5 5" />
+            </svg>
+          </a>
+        </aside>
       </div>
     </div>
   </section>
@@ -171,6 +188,39 @@ const ribs = Array.from({ length: 31 }, (_, index) => (index / 30) * 2 - 1)
   }
   .essay p { max-width: 580px; margin: 0 0 20px; font: 17px/1.65 'DM Sans', sans-serif }
   .essay a { text-decoration: underline; text-underline-offset: .18em }
+  .essay > div { min-width: 0; container-type: inline-size }
+  #current-book {
+    display: flex; align-items: baseline; gap: 12px;
+    max-width: 580px; margin-top: 32px; padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    font: 14px/1.45 var(--font-sans); color: #58584d;
+  }
+  #current-book .now, #current-book .entry {
+    display: flex; align-items: baseline; gap: 0 8px; flex-wrap: wrap; min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #current-book .title, #current-book .shelf {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font: italic 25px/1.15 var(--font-serif); color: var(--ink);
+    text-decoration: underline; text-decoration-color: #938d7e; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  }
+  #current-book .leader {
+    flex: 1; min-width: 12px; height: 2px;
+    background: radial-gradient(circle, #938d7e 1px, transparent 1.2px) left center / 7px 2px repeat-x;
+  }
+  #current-book .shelf { gap: 7px; text-decoration: none; font: 22px/1.2 var(--font-serif) }
+  #current-book a:is(:hover,:focus-visible) { color: #994220; text-decoration-color: currentColor; }
+  @container (max-width: 460px) {
+    #current-book { padding-top: 19px; gap: 8px; align-items: end }
+    #current-book .now { flex-direction: column; align-items: start; }
+    #current-book .leader { margin-bottom: 16px }
+  }
+  @container (max-width: 310px) {
+    #current-book { justify-content: space-between; gap: 6px; font-size: 13px }
+    #current-book .leader { display: none }
+    #current-book .title { font-size: 22px }
+    #current-book .shelf { font-size: 20px; gap: 4px }
+  }
   .echo { width: min(85%, 250px); aspect-ratio: 320 / 190; place-self: center; display: block }
   @media (max-width: 650px) {
     .hero-stage { height: 570px; max-height: 80svh }

@@ -5,7 +5,7 @@ import { skills } from '../lib/skills'
 export const GET: APIRoute = async ({ site }) => {
   const snippets = await getCollection('snippets')
   const paths = [
-    '/', '/projects/', '/featured/', '/studio/goodies/',
+    '/', '/projects/', '/featured/', '/books/', '/studio/goodies/',
     ...skills.map(({ slug }) => `/studio/goodies/skills/${slug}/`),
     ...snippets.map(({ id }) => `/studio/snippets/${id}/`),
   ]

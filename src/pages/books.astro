@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro'
+import BookCover from '../components/books/BookCover.astro'
+import OpenBook from '../assets/books/open-book.svg'
+import { books } from '../lib/books'
+
+const description = "What's on my shelf, with a few notes."
+const favorites = books.filter(book => book.favorite).length
+---
+<Layout title="Books — Marcos Oliveira" {description}>
+  <section class="bookshelf" data-bookshelf>
+    <div class="intro">
+      <div>
+        <h1>Books.</h1>
+        <p>{description}</p>
+      </div>
+      <OpenBook class="art" data-book-art aria-hidden="true" focusable="false" />
+    </div>
+    <section class="shelf" aria-label="Bookshelf" data-book-list>
+      <div class="tools" role="group" aria-label="Show books" data-book-controls hidden>
+        <button type="button" data-filter="favorites" aria-pressed="true">Favorites<sup>{favorites}</sup></button>
+        <button type="button" data-filter="all" aria-pressed="false">All books<sup>{books.length}</sup></button>
+        <button type="button" class="sound" data-book-sound aria-label="Like sounds" aria-pressed="true">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3Z" />
+            <path class="on" d="M15.5 8.3a5 5 0 0 1 0 7.4M18.4 5.4a9 9 0 0 1 0 13.2" />
+            <path class="off" d="m16 9 5 6m0-6-5 6" />
+          </svg>
+        </button>
+      </div>
+      <ol role="list">
+        {books.map(book => (
+          <li data-book={book.id} data-favorite={String(book.favorite)} data-title={book.title}>
+            {book.favorite && <BookCover id={book.id} />}
+            <div class="details">
+              <div class="line">
+                <h2>
+                  <a class="title-link" href={book.href} target="_blank" rel="noopener" lang={book.lang}>{book.title}</a>
+                  {book.favorite && <span class="favorite-mark" role="img" aria-label="Favorite">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="currentColor">
+                      <path d="m12 2 3 6.6 7 .9-5.2 5 1.4 7-6.2-3.6-6.2 3.6 1.4-7-5.2-5 7-.9Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+                    </svg>
+                  </span>}
+                </h2>
+                <span class="leader" aria-hidden="true"></span>
+                {book.year && <span class="year">{book.year}</span>}
+                <button type="button" class="like" data-book-like hidden aria-label={`Like ${book.title}`}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 21C9 18.4 2 13.5 2 8a5.35 5.35 0 0 1 10-2.35A5.35 5.35 0 0 1 22 8c0 5.5-7 10.4-10 13Z" />
+                  </svg>
+                  <span data-like-count>0</span>
+                </button>
+              </div>
+              <p class="author">{book.author}</p>
+              {book.note && <p class="note">{book.note}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="empty" data-books-empty hidden>No favorites yet.</p>
+      <p class="sr-only" role="status" data-books-status></p>
+    </section>
+  </section>
+</Layout>
+
+<script>
+  import '../scripts/books'
+</script>
+
+<style>
+  .bookshelf {
+    width: min(960px, 100%); margin-inline: auto; padding: 48px 32px;
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 40px; align-items: start;
+  }
+  h1, h2 { font: 400 46px/1 var(--font-serif); letter-spacing: -.035em; }
+  .intro p { font: 15px/1.5 var(--font-sans); color: #5e5b4e; max-width: 235px; text-wrap: pretty; margin: 12px 0; }
+  .art { width: min(100%, 154px); display: block; color: #62614e; margin-top: 22px; overflow: visible; }
+  .intro { position: sticky; top: 32px; }
+  .tools { display: flex; align-items: center; gap: 25px; }
+  .tools button { min-height: 44px; position: relative; color: #605f50; font: italic 26px/1.25 var(--font-serif); letter-spacing: -.02em; }
+  .tools [aria-pressed="true"] { color: var(--ink); }
+  .tools [data-filter][aria-pressed="true"]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--ink); }
+  sup { font: 12px/1 var(--font-sans); margin-left: 6px; vertical-align: super; position: static; }
+  ol { border-top: 1px solid #969382; list-style: none; }
+  li { padding: 16px 0; position: relative; border-bottom: 1px solid var(--rule); }
+  .shelf[data-view="favorites"] li:has(:global(.cover)) { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 24px; align-items: center; padding: 18px 0; }
+  .shelf:not([data-view="favorites"]) :global(.cover) { display: none; }
+  [hidden] { display: none !important; }
+  .details { min-width: 0; }
+  .line { display: flex; align-items: baseline; gap: 9px; }
+  h2 { font-size: 26px; line-height: 1.08; letter-spacing: -.025em; overflow-wrap: anywhere; }
+  .leader { flex: 1; min-width: 10px; height: 2px; background: radial-gradient(circle, #938d7e 1px, transparent 1.2px) left center / 7px 2px repeat-x; }
+  .year { font: italic 19px/1 var(--font-serif); position: relative; padding: 4px 0; }
+  .author, .note { font: 14px/1.45 var(--font-sans); margin-top: 4px; color: #58584d; }
+  .note { margin-top: 13px; border-left: 1px solid #aba78f; padding-left: 12px; color: #3d4036; overflow-wrap: anywhere; white-space: pre-line; text-wrap: pretty; }
+  .empty { padding: 26px 0; border-bottom: 1px solid var(--rule); font: 14px/1.45 var(--font-sans); }
+  .favorite-mark { display: inline-block; vertical-align: .33em; margin-left: 5px; color: #994220; line-height: 0; }
+  .shelf[data-view="favorites"] .favorite-mark { display: none; }
+  .shelf[data-view="all"] .note { margin-top: 9px; }
+  .like, .sound { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; color: #5c5b4d; }
+  .like { gap: 6px; margin: -11px -5px -11px 1px; position: relative; font: 14px/1 var(--font-sans); font-variant-numeric: tabular-nums; align-self: start; }
+  .like svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; overflow: visible; }
+  .like.liked { color: #a12e22; }
+  .like.liked svg { fill: currentColor; }
+  .sound { margin-left: auto; margin-right: -12px; }
+  .sound svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .sound[aria-pressed="true"] .off, .sound[aria-pressed="false"] .on { display: none; }
+  @media (hover: hover) {
+    .tools button:hover { color: #994220; }
+    .title-link:hover { text-decoration: underline; }
+    .like:hover { color: #a12e22; }
+  }
+  @media (max-width: 767px) {
+    .bookshelf { display: block; padding: 28px var(--gutter) 32px; }
+    .intro { display: grid; position: static; grid-template-columns: minmax(0, 1fr) min(26%, 86px); gap: 12px; align-items: center; margin-bottom: 20px; }
+    h1 { font-size: 36px; }
+    .intro p { margin-bottom: 0; }
+    .art { margin: 0; width: min(100%, 86px); justify-self: end; }
+    .shelf[data-view="favorites"] li:has(:global(.cover)) { grid-template-columns: clamp(78px, 23vw, 106px) minmax(0, 1fr); gap: 16px; align-items: start; }
+    h2 { font-size: 23px; }
+    .tools button { font-size: 24px; }
+    .line { gap: 5px; }
+    .details { padding-top: 6px; }
+    .note { padding-left: 9px; margin-top: 10px; }
+    .year { font-size: 16px; }
+    .leader { min-width: 6px; }
+  }
+  @media (max-width: 500px) {
+    .line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 4px; }
+    .line h2 { grid-column: 1 / -1; }
+    .year { justify-self: start; padding-block: 6px; }
+    .line .leader { display: none; }
+    .like { align-self: center; margin: -6px -5px -6px 0; grid-column: 2; }
+    .author { margin-top: 0; }
+  }
+  @media (max-width: 400px) {
+    .note { font-size: 13px; }
+    .tools { gap: 16px; }
+  }
+  @media (max-width: 355px) {
+    .shelf[data-view="favorites"] li:has(:global(.cover)) { gap: 12px; }
+  }
+</style>

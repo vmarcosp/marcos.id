@@ -10,6 +10,7 @@ Marcos Oliveira is a software engineer in Brazil. This site is his public record
 | Projects | Products and libraries with Marcos’s role, a description, and the original project link |
 | Goodies | Short technical snippets and coding agent skills with examples and source links |
 | Featured | Talks, interviews, podcasts, and articles featuring Marcos |
+| Books | Books on Marcos’s shelf, with selected favorites and short notes |
 | Writing | Longer notes, ordered by publication date |
 
 Readers can email Marcos at marcosoliveira@duck.com, visit his X profile at @vmaarcosp, or find his work on GitHub under vmarcosp.

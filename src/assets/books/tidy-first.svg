@@ -1,0 +1,43 @@
+<svg aria-hidden="true" viewBox="0 0 432 624" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" font-family="IBM Plex Mono, monospace">
+  <rect width="432" height="624" fill="#fffaf0"/>
+  <g font-size="10" fill="#292421" stroke="#292421" stroke-width="1.05">
+    <text x="84" y="35">/                                          \</text>
+    <text x="78" y="44">/!                                          !\</text>
+    <text x="72" y="53">/M|\                                        /|M\</text>
+    <text x="72" y="62">MW#%\                                      /%#WM</text>
+    <text x="66" y="71">/@  \\%\                                  /%//  @\</text>
+    <text x="66" y="80">## :: \#%\      ___..---==---..___      /%#/ :: ##</text>
+    <text x="66" y="89">@# :./:  #\/&gt;/XMM@#XX#M%  %M#XX#@MMX\&gt;\/#  :\.: #@</text>
+    <text x="60" y="98">/M%  /x/\.*//x#WM@/..::*#WW#*::..\@MW#x\\*./\x\  %M\</text>
+    <text x="60" y="107">##* : +X\#@#@@M/x /X@%#///\\\#%@X\ x\M@@#@#/X+ : *##</text>
+    <text x="60" y="116">%M#/X###@@M%/// ,:/MW#/ /##\ \#WM\:, \\\%M@@###X\#M%</text>
+    <text x="54" y="125">/@#M##@#xx##\/:.  /#%// .#MM#. \\%#\  .:\/##xx#@##M#@\</text>
+    <text x="48" y="134">/W@@MM%//    \M**   |/ . /####\ . \|   **M/    \\%MM@@W\</text>
+    <text x="42" y="143">//M@#%  ..:--. \@%#    .. /M##M\ ..    #%@/ .--:..  %#@M\\</text>
+    <text x="42" y="152">///#%###@MMMMMM@%M@@x,.  /MM**MM\  .,x@@M%@MMMMMM@###%#\\\</text>
+    <text x="36" y="161">;/#@#M/  \   #M#  \'*%XX/  /x..x\  \XX%*'/  #M#   /  \M#@#\;</text>
+    <text x="36" y="170">//XW///.  \o #M#  | .\M#Xx.      .xX#M/. |  #M# o/  .\\\WX\\</text>
+    <text x="30" y="179">/X//M%@@@X. '#MM#%  .--#M///.    .\\\M#--.  %#MM#' .X@@@%M\\X\</text>
+    <text x="30" y="188">/x#MMW//: .:---===---''/:x/,,....,,\x:\''---===---:. :\\WMM#x\</text>
+    <text x="24" y="197">,//#%xx#@XX/.   ...:::: ..    ....    .. ::::...   .\XX@#xx%#\\,</text>
+    <text x="18" y="206">/./M//M/..  , /x: .. . : ..    @@@@    .. : . .. :x\ ,  ..\M\\M\.\</text>
+    <text x="12" y="215">. /M//:..  .... .      . .      \##/      . .      . ....  ..:\\M\ .</text>
+    <text x="6" y="224">---------..___     .  .  .       .\/.       .  .  .     ___..---------</text>
+    <text x="36" y="233">//x## .   ---- ... .         ||         . ... ----   . ##x\\</text>
+    <text x="18" y="242">__...---------     .    '---.._/MM\_..---'    .     ---------...__</text>
+    <text x="30" y="251">/////   ...---  .      .----''  ''----.      .  ---...   \\\\\</text>
+    <text x="24" y="260">//_.---''  : :   :.:;:       ..  ..       :;:.:   : :  ''---._\\</text>
+    <text x="18" y="269">.//M#///x,  .: /x\ . . .-,,. .  ..  . .,,-. . . /x\ :.  ,x\\\#M\\.</text>
+    <text x="12" y="278">.//X#@@MM///: . :xx#%\  .   ://xx##xx\\:   .  /%#xx: . :\\\MM@@#X\\.</text>
+    <text x="12" y="287">//W@@%##//     ::x%M%\  . .  \#MM##MM#/  . .  /%M%x::     \\##%@@W\\</text>
+    <text x="6" y="296">.///%M%////  . .://%#MM\ .: :  \#MWWM#/  : :. /MM#%\\:. .  \\\\%M%\\\.</text>
+    <text x="18" y="305">/W////,.  ./x/.  /#@M%,.:  .  \#MM#/  .  :.,%M@#\  .\x\.  .,\\\\W\</text>
+    <text x="24" y="314">,//x.. /x/ ..:  . :%#\  . .   :XX:   . .  /#%: .  :.. \x\ ..x\\,</text>
+    <text x="42" y="323">.. /:.     x:.  :#\. .  .   %%   .  . ./#:  .:x     .:\ ..</text>
+  </g>
+  <text x="216" y="344" text-anchor="middle" font-size="10" letter-spacing="0" fill="#9c302a" stroke="#9c302a" stroke-width="1">=============================================================</text>
+  <text x="216" y="417" text-anchor="middle" font-size="84" letter-spacing="9" fill="#9c302a" stroke="#9c302a" stroke-width="3">TIDY</text>
+  <text x="216" y="500" text-anchor="middle" font-size="84" letter-spacing="7" fill="#9c302a" stroke="#9c302a" stroke-width="3">FIRST?</text>
+  <text x="216" y="528" text-anchor="middle" font-size="10" letter-spacing="0" fill="#9c302a" stroke="#9c302a" stroke-width="0.8">-------------------------------------------------------------</text>
+  <text x="216" y="585" text-anchor="middle" font-size="42" letter-spacing="6" fill="#292421" stroke="#292421" stroke-width="1.6">KENT BECK</text>
+</svg>
