@@ -30,6 +30,9 @@ const sections = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PROD && !noindex && (
+      <script is:inline async src="/count.js" data-goatcounter="https://analytics.marcos.id/count"></script>
+    )}
     <meta name="theme-color" content={home ? '#20241f' : '#f1eddf'} />
     <title>{title}</title>
     <meta name="description" content={description} />
