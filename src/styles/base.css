@@ -23,16 +23,39 @@
   --ink: #20241f;
   --paper: #f1eddf;
   --rule: #c9c5b8;
+  --muted: #58584d;
+  --engraving: #575746;
+  --emphasis: #69674e;
+  --accent: #994220;
+  --liked: #a12e22;
+  --code-bg: #e8e4d6;
+  --leader: #938d7e;
   --gutter: clamp(23px, 6vw, 100px);
   background: var(--paper);
   color: var(--ink);
   color-scheme: light;
 }
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink: #f1eddf;
+    --paper: #20241f;
+    --rule: #525648;
+    --muted: #c4c2ae;
+    --engraving: #d5cdb1;
+    --emphasis: #dcce9e;
+    --accent: #f4ad81;
+    --liked: #ff9989;
+    --code-bg: #30362e;
+    --leader: #969682;
+  }
+}
 body {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(rgb(241 237 223 / 92%), rgb(241 237 223 / 92%)), url('/grain.png') repeat var(--paper);
+  --wash: color-mix(in srgb, var(--paper) 92%, transparent);
+  background: linear-gradient(var(--wash), var(--wash)), url('/grain.png') repeat var(--paper);
 }
 main { flex: 1; min-width: 0; }
 a { text-underline-offset: .2em; }
@@ -44,7 +67,6 @@ button { cursor: pointer; }
   content: ""; position: absolute; bottom: 0; inset-inline: var(--gutter);
   height: 1px; background: currentColor; opacity: .2;
 }
-.site-header.home { background: var(--ink); color: var(--paper); }
 .brand { font: 64px/.8 var(--font-serif); padding-top: 14px; letter-spacing: -.09em; }
 .site-nav { column-gap: clamp(14px, 2.4vw, 40px); }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; font: 18px/1.4 var(--font-serif); padding-block: 9px; }

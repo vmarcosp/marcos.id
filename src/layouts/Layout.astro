@@ -42,7 +42,8 @@ const sections = [
         data-exclude-hash="true"
       ></script>
     )}
-    <meta name="theme-color" content={home ? '#20241f' : '#f1eddf'} />
+    <meta name="theme-color" content="#20241f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f1eddf" media="(prefers-color-scheme: light)" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -81,7 +82,7 @@ const sections = [
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <header class:list={['site-header flex items-center justify-between', { home }]}>
+    <header class="site-header flex items-center justify-between">
       <a class="brand" href="/" aria-label="Marcos Oliveira, home">**</a>
       <nav class="site-nav flex items-center" aria-label="Site menu">
         {sections.map(([label, href]) => (

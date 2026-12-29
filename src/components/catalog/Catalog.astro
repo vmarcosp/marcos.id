@@ -62,7 +62,7 @@ const { kind, title, description, entries } = Astro.props
   }
   h1, h2, .label, time { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
   h1 { margin: 0; font-size: 36px; line-height: 1; letter-spacing: -.035em; }
-  .catalog-intro p { font: 15px/1.5 'DM Sans', sans-serif; max-width: 265px; color: #5e5b4e; margin: 12px 0; }
+  .catalog-intro p { font: 15px/1.5 'DM Sans', sans-serif; max-width: 265px; color: var(--muted); margin: 12px 0; }
   [data-catalog="goodies"] h1 { font-size: 46px; }
   @media (min-width: 768px) and (min-height: 450px) {
     [data-catalog="goodies"] .catalog-intro { position: sticky; top: 32px; }
@@ -73,9 +73,9 @@ const { kind, title, description, entries } = Astro.props
   .entry { display: flex; align-items: baseline; gap: 10px; }
   h2 { font-size: 23px; line-height: 1.05; letter-spacing: -.025em; margin: 0; }
   .entry h2, .entries p { overflow-wrap: anywhere; }
-  .leader { flex: 1; min-width: 12px; height: 2px; background: radial-gradient(circle, #938d7e 1px, transparent 1.2px) left center / 7px 2px repeat-x; }
+  .leader { flex: 1; min-width: 12px; height: 2px; background: radial-gradient(circle, var(--leader) 1px, transparent 1.2px) left center / 7px 2px repeat-x; }
   .label, time { font-size: 17px; font-style: italic; max-width: 45%; overflow-wrap: anywhere; text-align: right; }
-  .entries p, .empty { font: 14px/1.45 'DM Sans', sans-serif; margin: 4px 0 0; color: #58584d; }
+  .entries p, .empty { font: 14px/1.45 'DM Sans', sans-serif; margin: 4px 0 0; color: var(--muted); }
   .entries a:is(:active, :focus-visible) h2 { font-style: italic; }
   @media (hover: hover) {
     .entries a:hover h2 { font-style: italic; }

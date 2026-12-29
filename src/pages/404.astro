@@ -17,7 +17,7 @@ const strands = Array.from({ length: 26 }, (_, index) => {
   .missing { max-width: 960px; margin: auto; padding: clamp(44px, 8vw, 110px) var(--gutter); display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between; }
   h1 { font: 40px/1.05 var(--font-serif); margin-bottom: 18px; }
   a { text-decoration: underline; }
-  svg { width: min(100%, 220px); color: #655e4c; }
+  svg { width: min(100%, 220px); color: var(--engraving); }
   @media (prefers-reduced-motion: no-preference) {
     path { transition: transform .35s; }
     .missing:has(a:is(:hover,:focus-visible)) path:nth-child(odd) { transform: translateY(-3px); }

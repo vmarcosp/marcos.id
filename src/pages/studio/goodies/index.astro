@@ -80,8 +80,8 @@ const entries = groups.flatMap(group => group.entries)
   section { scroll-margin-top: 24px; }
   section + section { margin-top: 32px; }
   h2 { font: italic 32px/1 var(--font-serif); letter-spacing: -.035em; margin-bottom: 12px; }
-  sup { top: -.92em; margin-left: 6px; font: 12px/1 var(--font-sans); color: #656454; }
-  ol { border-top: 1px solid #969382; }
+  sup { top: -.92em; margin-left: 6px; font: 12px/1 var(--font-sans); color: var(--muted); }
+  ol { border-top: 1px solid var(--leader); }
   li { border-bottom: 1px solid var(--rule); }
   a { display: block; padding: 13px 0; }
   .line { display: flex; align-items: baseline; gap: 10px; }
@@ -89,11 +89,11 @@ const entries = groups.flatMap(group => group.entries)
   .leader {
     flex: 1;
     height: 2px;
-    background: radial-gradient(circle, #938d7e 1px, transparent 1.2px) left center / 7px 2px repeat-x;
+    background: radial-gradient(circle, var(--leader) 1px, transparent 1.2px) left center / 7px 2px repeat-x;
   }
   i { font: italic 18px/1 var(--font-serif); }
-  code { font: 13px/1.3 'IBM Plex Mono', monospace; color: #555849; overflow-wrap: anywhere; }
-  p { font: 14px/1.45 var(--font-sans); color: #58584d; margin-top: 5px; }
+  code { font: 13px/1.3 'IBM Plex Mono', monospace; color: var(--muted); overflow-wrap: anywhere; }
+  p { font: 14px/1.45 var(--font-sans); color: var(--muted); margin-top: 5px; }
   a:is(:hover, :focus-visible, :active) h3 { font-style: italic; }
   a:is(:hover, :focus-visible, :active) .leader { background-image: radial-gradient(circle, currentColor 1px, transparent 1.2px); }
   @media (max-width: 767px) {

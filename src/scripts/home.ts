@@ -27,10 +27,13 @@ function mountLight(canvas: HTMLCanvasElement, controls: HTMLElement) {
     study.classList.toggle('drifting', compact.matches && visible && running && !document.hidden && !motionPreference.matches)
   }
 
-  const palette = Array.from({ length: 32 }, (_, i) => {
+  const darkMode = window.matchMedia('(prefers-color-scheme: dark)')
+  const makePalette = (dark: boolean) => Array.from({ length: 32 }, (_, i) => {
     const t = i / 31
-    return `rgba(${Math.round(91 + 154 * t)},${Math.round(98 + 124 * t)},${Math.round(79 + 102 * t)},${.21 + .76 * t})`
+    if (dark) return `rgba(${Math.round(91 + 154 * t)},${Math.round(98 + 124 * t)},${Math.round(79 + 102 * t)},${.21 + .76 * t})`
+    return `rgba(${Math.round(169 - 137 * t)},${Math.round(170 - 134 * t)},${Math.round(154 - 123 * t)},${.21 + .76 * t})`
   })
+  let palette = makePalette(darkMode.matches)
   let forms: ReturnType<typeof sampleForm>[] | undefined
   let running = !motionPreference.matches, visible = false
   let width = 0, height = 0, frame = 0, last = 0, time = 0
@@ -173,6 +176,10 @@ function mountLight(canvas: HTMLCanvasElement, controls: HTMLElement) {
     updatePosters()
     if (running) schedule()
   })
+  darkMode.addEventListener('change', () => {
+    palette = makePalette(darkMode.matches)
+    if (running || forms) schedule()
+  })
   motionPreference.addEventListener('change', () => {
     running = !motionPreference.matches
     hovering = false
@@ -239,34 +246,6 @@ function mountLight(canvas: HTMLCanvasElement, controls: HTMLElement) {
   controls.hidden = false
 }
 
-function mountLeaf(leaf: SVGSVGElement) {
-  const paths = Array.from(leaf.querySelectorAll('path'))
-  let visible = false, frame = 0, previous = 0
-  function fold() {
-    frame = 0
-    const progress = motionPreference.matches ? .5 : Math.max(0, Math.min(1, 1 - leaf.getBoundingClientRect().top / innerHeight))
-    const flex = Math.round(14 * (progress - .5) * 100) / 100
-    if (flex === previous) return
-    previous = flex
-    paths.forEach((path, index) => {
-      const rib = (index / (paths.length - 1)) * 2 - 1
-      path.setAttribute('d', `M18 148 C92 ${86 + rib * 74 + flex} 194 ${99 + rib * 61 - flex} 302 37`)
-    })
-  }
-  function schedule() {
-    if (!frame && visible && !motionPreference.matches) frame = requestAnimationFrame(fold)
-  }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
-    schedule()
-  }).observe(leaf)
-  window.addEventListener('scroll', schedule, { passive: true })
-  window.addEventListener('resize', schedule)
-  motionPreference.addEventListener('change', fold)
-}
-
 const canvas = document.querySelector<HTMLCanvasElement>('#light')
 const controls = document.querySelector<HTMLElement>('.controls')
-const leaf = document.querySelector<SVGSVGElement>('.echo')
 if (canvas && controls) mountLight(canvas, controls)
-if (leaf) mountLeaf(leaf)
