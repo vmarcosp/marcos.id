@@ -8,10 +8,17 @@ export interface SkillEntry {
   overview: string
   usage: string[]
   requirements: string[]
-  source: string
+  sourceDir?: string
 }
 
-const source = 'https://github.com/vmarcosp/dotfiles/tree/main/shared/agents/skills/'
+export function skillLinks({ slug, sourceDir = 'config/shared/agents/skills' }: SkillEntry) {
+  const repo = 'https://github.com/vmarcosp/dotfiles'
+  const path = `${sourceDir}/${slug}`
+  return {
+    directory: `${repo}/tree/main/${path}`,
+    source: `${repo}/blob/main/${path}/SKILL.md`,
+  }
+}
 
 export const skills: SkillEntry[] = [
   {
@@ -28,11 +35,9 @@ export const skills: SkillEntry[] = [
       'Compare the opinions, choose an option, and record the reasoning.',
     ],
     requirements: [
-      'A coding agent that can delegate to other agents.',
+      'An agent that can start independent sessions or a headless agent CLI.',
       'Access to the relevant repository and evidence for the decision.',
-      'Model tiers configured for the agent environment.',
     ],
-    source: source + 'deliberate',
   },
   {
     slug: 'demo',
@@ -52,11 +57,9 @@ export const skills: SkillEntry[] = [
       'For QA, run a Playwright flow with assertions. Keep the original WebM, MP4 copy, and event log together.',
     ],
     requirements: [
-      'Copy the entire demo folder from my dotfiles into your agent’s skills directory. Keep scripts/record executable.',
-      'Bash, Node.js, npm, FFmpeg with libx264, and ffprobe.',
+      'Bash, Node.js 20 or later, npm, FFmpeg with libx264, and ffprobe.',
       'The launcher installs the pinned dependencies and downloads Chromium if it cannot find a local copy.',
     ],
-    source: 'https://github.com/vmarcosp/dotfiles/tree/main/config/shared/agents/skills/demo',
   },
   {
     slug: 'forge',
@@ -74,12 +77,12 @@ export const skills: SkillEntry[] = [
     requirements: [
       'A Git repository with a remote and an authenticated GitHub CLI.',
       'A coding agent with delegation and access to the repository checks.',
-      'Model tiers and any repository-specific review rules.',
+      'The project’s acceptance criteria, test commands, and pull request policy.',
     ],
-    source: source + 'forge',
   },
   {
     slug: 'notification',
+    sourceDir: 'skills',
     name: 'Notification',
     description: 'Let an agent get your attention when it needs your input.',
     command: '/notification',
@@ -88,34 +91,32 @@ export const skills: SkillEntry[] = [
     usage: [
       'Use the info tone for progress and review requests.',
       'Use the alert tone for failures and urgent decisions.',
-      'Run the notification command directly from a terminal or let an agent invoke the skill.',
+      'Ask your agent to send a notification or run the bundled script from a terminal.',
     ],
     requirements: [
-      'The notification script from my dotfiles on your PATH.',
-      'terminal-notifier on macOS or omarchy-notification-send on Omarchy.',
+      'Bash and a desktop session. To run the example as written, add the skill’s scripts directory to your PATH.',
+      'osascript on macOS, or omarchy-notification-send or notify-send on Linux.',
     ],
-    source: source + 'notification',
   },
   {
     slug: 'orchestrate',
+    sourceDir: 'config/macos/agents/skills',
     name: 'Orchestrate',
     description: 'Coordinate a multi-phase engineering run from an approved RFC.',
     command: '/orchestrate',
     example: '/orchestrate Prepare the run from the approved RFC',
     overview: 'I use Orchestrate for work that spans several sessions and phases. It prepares the run with Junji, supervises execution through Yokai, reviews each phase, and drives the final review and QA.',
     usage: [
-      'Start with an approved RFC and a story that defines the work.',
+      'Start with an approved RFC and a run ID.',
       'Prepare the phases, verification checks, models, and iteration limit.',
       'Watch the run and review each completed phase before proceeding.',
       'Finish with review, QA, and verification of the pull request.',
     ],
     requirements: [
-      'Junji and Yokai, plus the scripts packaged with the Orchestrate skill.',
-      'A coding agent with delegation and access to a Git worktree.',
-      'A run log, the project verification checks, and the configured model tiers.',
-      'The skill follows my Brain notes and working method. Adapt those references to your setup.',
+      'Koi with the Junji and Yokai skills, the yokai CLI, and a configured model backend.',
+      'A coding agent that can delegate tasks and monitor background runs.',
+      'Bash on macOS or Linux, a Git worktree, and a private directory for run logs.',
     ],
-    source: source + 'orchestrate',
   },
   {
     slug: 'pr-explainer',
@@ -133,8 +134,6 @@ export const skills: SkillEntry[] = [
     requirements: [
       'A coding agent with access to the actual diff and surrounding code.',
       'GitHub CLI access for remote pull requests.',
-      'The my-voice skill for the explanation style used in my setup.',
     ],
-    source: source + 'pr-explainer',
   },
 ]
