@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { skill } = Astro.props
 const source = skillSource(skill)
 const commands = [
-  { title: 'Install', label: 'Copy command', text: 'npx skills add vmarcosp/dotfiles', flag: `--skill ${skill.slug}` },
+  { title: 'Install', label: 'Copy command', text: `npx skills add ${source}`, flag: `--skill ${skill.slug}` },
   { title: 'Example', label: 'Copy example', text: skill.example },
 ]
 ---
