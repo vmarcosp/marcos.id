@@ -4,6 +4,7 @@ export interface SkillEntry {
   description: string
   command: string
   example: string
+  video?: { src: string; poster: string; caption: string }
   overview: string
   usage: string[]
   requirements: string[]
@@ -39,6 +40,11 @@ export const skills: SkillEntry[] = [
     description: 'Record a product walkthrough or capture an unedited browser test.',
     command: '/demo',
     example: '/demo Record a 20-second walkthrough of https://marcos.id/studio/goodies/ showing how to find a skill and copy its example.',
+    video: {
+      src: '/videos/demo.mp4',
+      poster: '/videos/demo.webp',
+      caption: 'I recorded this silent walkthrough with Demo. From the home page, I open Goodies, select Deliberate, and copy its example.',
+    },
     overview: 'I use Demo to show how a feature works. For a walkthrough, I plan the clicks, scrolls, and close-ups. For QA, I keep the original timing, including loading screens and failed steps.',
     usage: [
       'Start with a URL and one task you want to show.',
