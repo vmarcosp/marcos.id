@@ -8,9 +8,9 @@ export function getStaticPaths() {
   return skills.map(skill => ({ params: { slug: skill.slug }, props: { skill } }))
 }
 const { skill } = Astro.props
-const { directory, source } = skillLinks(skill)
+const { repository, source } = skillLinks(skill)
 const commands = [
-  { title: 'Install', label: 'Copy command', text: `npx skills add ${directory}`, flag: `--skill ${skill.slug}` },
+  { title: 'Install', label: 'Copy command', text: `npx skills add ${repository}`, flag: `--skill ${skill.slug}` },
   { title: 'Example', label: 'Copy example', text: skill.example },
 ]
 ---
