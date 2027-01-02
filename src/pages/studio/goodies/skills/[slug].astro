@@ -2,15 +2,15 @@
 import Layout from '../../../../layouts/Layout.astro'
 import Reading from '../../../../layouts/Reading.astro'
 import SkillArt from '../../../../components/catalog/SkillArt.astro'
-import { skills, skillSource } from '../../../../lib/skills'
+import { skills, skillLinks } from '../../../../lib/skills'
 
 export function getStaticPaths() {
   return skills.map(skill => ({ params: { slug: skill.slug }, props: { skill } }))
 }
 const { skill } = Astro.props
-const source = skillSource(skill)
+const { directory, source } = skillLinks(skill)
 const commands = [
-  { title: 'Install', label: 'Copy command', text: `npx skills add ${source}`, flag: `--skill ${skill.slug}` },
+  { title: 'Install', label: 'Copy command', text: `npx skills add ${directory}`, flag: `--skill ${skill.slug}` },
   { title: 'Example', label: 'Copy example', text: skill.example },
 ]
 ---
