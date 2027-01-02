@@ -14,6 +14,15 @@ const { skill } = Astro.props
     <p slot="meta" class="meta"><code>{skill.command}</code></p>
     <SkillArt slot="art" slug={skill.slug} />
     <p>{skill.overview}</p>
+    {skill.video && (
+      <figure class="walkthrough">
+        <video controls playsinline preload="none" width="1920" height="1080"
+          src={skill.video.src} poster={skill.video.poster} aria-labelledby="video-caption">
+          <a href={skill.video.src}>Download the walkthrough (MP4)</a>
+        </video>
+        <figcaption id="video-caption">{skill.video.caption}</figcaption>
+      </figure>
+    )}
     <figure class="example">
       <figcaption>
         Example
@@ -78,7 +87,10 @@ const { skill } = Astro.props
   }
   .meta code, .example pre code { font: 14px/1.6 'IBM Plex Mono', monospace; }
   .example { margin-block: 24px; }
-  figcaption { display: flex; align-items: center; justify-content: space-between; font: italic 22px var(--font-serif); }
+  .walkthrough { margin: 0 0 24px; }
+  .walkthrough video { display: block; width: 100%; height: auto; }
+  .walkthrough figcaption { margin-top: 8px; font: 14px/1.5 var(--font-sans); color: var(--muted); }
+  .example figcaption { display: flex; align-items: center; justify-content: space-between; font: italic 22px var(--font-serif); }
   figcaption button { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; font: 14px var(--font-sans); }
   .example pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
   a svg { display: inline; width: .8em; height: .8em; vertical-align: baseline; }
