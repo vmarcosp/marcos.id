@@ -48,6 +48,37 @@ const orbits = [
     </g>
   )}
 
+  {slug === 'demo' && (
+    <g>
+      {[109, 201].map(x => (
+        <g transform={`translate(${x} 62)`}>
+          <circle cx="6" cy="2" r="43" fill={paper} />
+          <circle r="43" fill={paper} />
+          <circle r="39" /><circle r="9" /><circle r="4" />
+          <g class="reel">
+            {Array.from({ length: 6 }, (_, i) => (
+              <g transform={`rotate(${i * 60})`}>
+                <circle cy="-25" r="10" />
+                <path class="etch" d="M-6 -17a10 10 0 0 1 11 -16 M-8 -20a10 10 0 0 1 10 -13" />
+              </g>
+            ))}
+          </g>
+        </g>
+      ))}
+      <path fill={paper} d="M123 181 100 226H89L111 181ZM173 181 195 226H206L185 181ZM143 181V219H153V181Z" />
+      <path d="M103 185H193V193H103Z M224 124H266V164H224Z" fill={paper} />
+      <path fill={paper} d="M262 126 312 99V189L262 162Z" />
+      <path class="etch" d={lines(8, i => `M262 ${162-i*2} 312 ${189-i*4}`)} />
+      <ellipse cx="312" cy="144" rx="8" ry="45" fill={paper} />
+      <ellipse cx="313" cy="144" rx="4" ry="39" />
+      <rect x="57" y="101" width="186" height="86" rx="10" fill={paper} />
+      <rect x="48" y="101" width="186" height="86" rx="10" fill={paper} />
+      <rect x="54" y="107" width="174" height="74" rx="6" />
+      <path class="etch" d={lines(13, i => `M${67+i*4} 119v50 M${167+i*4} 119v50`)} />
+      <path d="M131 125 158 144 131 163Z" />
+    </g>
+  )}
+
   {slug === 'forge' && (
     <g>
       <path d="M9 109 94 88 131 92 89 115Z M9 109Q36 145 94 140L89 115Z" fill={paper} />
@@ -176,13 +207,14 @@ const orbits = [
   }
   @media (prefers-reduced-motion: no-preference) {
     .skill-art:not(.preview), .skill-art.active { --play: running; }
-    .balance, .bell, .hammer, .lens, .globe {
+    .balance, .bell, .hammer, .lens, .globe, .reel {
       animation: settle .95s cubic-bezier(.21,.7,.22,1) var(--play, paused);
     }
     .balance { --angle: 7deg; }
     .bell { transform-origin: 155px 25px; --angle: 16deg; }
     .hammer { transform-origin: 320px 24px; --angle: 13deg; }
     .globe { --angle: -28deg; }
+    .reel { --angle: -50deg; }
     .lens { animation-name: inspect; }
     @keyframes settle {
       from { transform: rotate(var(--angle)); }

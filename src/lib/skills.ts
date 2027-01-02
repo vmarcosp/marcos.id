@@ -34,6 +34,25 @@ export const skills: SkillEntry[] = [
     source: source + 'deliberate',
   },
   {
+    slug: 'demo',
+    name: 'Demo',
+    description: 'Record a product walkthrough or capture an unedited browser test.',
+    command: '/demo',
+    example: '/demo Record a 20-second walkthrough of https://marcos.id/studio/goodies/ showing how to find a skill and copy its example.',
+    overview: 'I use Demo to show how a feature works. For a walkthrough, I plan the clicks, scrolls, and close-ups. For QA, I keep the original timing, including loading screens and failed steps.',
+    usage: [
+      'Start with a URL and one task you want to show.',
+      'For a walkthrough, rehearse the steps in Chromium and review the rendered MP4.',
+      'For QA, run a Playwright flow with assertions. Keep the original WebM, MP4 copy, and event log together.',
+    ],
+    requirements: [
+      'Copy the entire demo folder from my dotfiles into your agent’s skills directory. Keep scripts/record executable.',
+      'Bash, Node.js, npm, FFmpeg with libx264, and ffprobe.',
+      'The launcher installs the pinned dependencies and downloads Chromium if it cannot find a local copy.',
+    ],
+    source: 'https://github.com/vmarcosp/dotfiles/tree/main/config/shared/agents/skills/demo',
+  },
+  {
     slug: 'forge',
     name: 'Forge',
     description: 'Take a change from a task to a reviewed, green pull request.',
