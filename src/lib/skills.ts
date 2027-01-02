@@ -12,11 +12,11 @@ export interface SkillEntry {
 }
 
 export function skillLinks({ slug, sourceDir = 'config/shared/agents/skills' }: SkillEntry) {
-  const repo = 'https://github.com/vmarcosp/dotfiles'
+  const repository = 'vmarcosp/dotfiles'
   const path = `${sourceDir}/${slug}`
   return {
-    directory: `${repo}/tree/main/${path}`,
-    source: `${repo}/blob/main/${path}/SKILL.md`,
+    repository,
+    source: `https://github.com/${repository}/blob/main/${path}/SKILL.md`,
   }
 }
 
