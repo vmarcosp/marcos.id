@@ -25,6 +25,6 @@ date: "2026-09-26"
 ---
 ```
 
-Add technical snippets under `src/content/snippets/`. Follow an existing file for its index label, title, category, description, date, and order. Snippets and skills appear in Goodies at `/studio/goodies/`. Add a skill to `src/lib/skills.ts` with its command, usage examples, requirements, and source link. Both have individual pages and appear in the sitemap. Writing is a private preview. Run `WRITING_PREVIEW=1 pnpm build` and `WRITING_PREVIEW=1 pnpm preview`, then open `/writing/`. The preview builds into `.writing-preview/`. Only `dist/` goes to the public host.
+Add technical snippets under `src/content/snippets/`. Follow an existing file for its index label, title, category, description, date, and order. Snippets and skills appear in Goodies at `/studio/goodies/`. Add a skill to `src/lib/skills.ts` with its published skill name as the slug, invocation, example, and requirements. The detail page derives the source link and install command from the slug and source directory (config/shared/agents/skills by default). Verify the command in a clean project before publishing. Both have individual pages and appear in the sitemap. Writing is a private preview. Run `WRITING_PREVIEW=1 pnpm build` and `WRITING_PREVIEW=1 pnpm preview`, then open `/writing/`. The preview builds into `.writing-preview/`. Only `dist/` goes to the public host.
 
 Project and featured entries live in `src/lib/catalog.ts`. Design decisions live in [DESIGN.md](DESIGN.md).
